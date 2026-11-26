@@ -1,6 +1,6 @@
 ---
 title: Call it from code
-description: The KV Store's frontend on mero-js — passkey sign-in, the typed KvStoreClient that meroctl app codegen generates, calls, views and live events — then the Python client, the Rust client and meroctl.
+description: The KV Store's frontend on mero-js — passkey sign-in, the typed KvStoreClient that meroctl app codegen generates, calls, views, live views and events — then the Python client, the Rust client and meroctl.
 ---
 
 import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
@@ -82,7 +82,22 @@ const count = await kv.len();                  // a u64, so a string: "1"
 `kv.raw` has the same methods answering whole: `{ result, index, events }` for a call, `{ result, index }` for a view.
 A refusal is thrown as a typed error: the app's `NotFound` is an `AppError`, a trap a `TrapError`.
 
-### Live events
+### Live views
+
+A view the app marks `#[app::view(subscribable)]` can be watched instead of read: its answer arrives at once, then
+again each time what it read changes.
+
+```ts
+const watch = client.watchView<string>(appId, 'len', {}, {
+	onAnswer: (count) => setCount(count),
+});
+// later: watch.close()
+```
+
+In React, `useView('len', {}, { live: true })` from `@calimero-network/mero-react` does the same. Marking a view,
+the update rules and the limits are in [Live views & events](/guide/live-views/).
+
+### Events
 
 ```ts
 const stop = new AbortController();
@@ -91,8 +106,10 @@ for await (const { kind, data } of kv.events(0, stop.signal)) {
 }
 ```
 
-`kv.events(from, signal)` is the instance's event stream from log index `from`, then live, until `signal` aborts. The
-example refreshes its list of entries on each event, so a second member's writes appear at once.
+`kv.events(from, signal)` is the instance's event stream from log index `from`, then live, until `signal` aborts.
+The example refreshes its list of entries on each event, so a second member's writes appear at once. For data on
+screen, a live view does that without a re-read per event; keep events for things that happen, such as a
+notification.
 
 ### Without the generated client
 
@@ -102,6 +119,7 @@ example refreshes its list of entries on each event, so a second member's writes
 await client.apps.call({ app, method: 'set', args: { key: 'a', value: '1' } });
 const { result } = await client.apps.view({ app, method: 'get', args: { key: 'a' } });
 for await (const event of client.events(app)) console.log(event);
+client.watchView(app, 'get', { key: 'a' }, { onAnswer: console.log });
 ```
 
 Creating an instance from code is `client.apps.create`: from a published package
@@ -151,6 +169,7 @@ meroctl node add eu1 https://eu1.cloud.calimero.network/
 export CALIMERO_API_KEY=cal_...   # made in the console
 meroctl call --instance <app> set --args '{"key":"a","value":"1"}'
 meroctl call --instance <app> get --args '{"key":"a"}' --view
+meroctl call --instance <app> len --view --watch   # a live view: one line per new answer
 meroctl instance watch <app>
 ```
 
@@ -169,8 +188,8 @@ languages from the same ABI.
   create and revoke scoped API keys.
 - **Instances:** create one from a package release (with init arguments, an organization and an access rule), list,
   upgrade, change access, transfer, delete.
-- **Calls:** calls, views, calls that need a fresh passkey assertion (`#[app::confirm]` methods), and the instance's
-  event stream. A call carries an idempotency key, so a retry is answered once.
+- **Calls:** calls, views, calls that need a fresh passkey assertion (`#[app::confirm]` methods), live views
+  (mero-js, mero-react, the Rust client and meroctl), and the instance's event stream. A call carries an idempotency key, so a retry is answered once.
 - **Blobs and presence:** upload and download an instance's blobs; publish and stream presence.
 - **Organizations:** create them, manage members, roles, capabilities and teams, invite and redeem.
 - **Owner decisions:** upgrade runs and approvals that need the owner's passkey.

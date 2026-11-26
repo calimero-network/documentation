@@ -13,8 +13,10 @@ description: The terms these docs use, and where the full reference for each par
 | **Attestation** | A TDX quote proving which image a node runs, bound to a key only that node holds. |
 | **Cluster** | A set of `merod` nodes sharing one system state and one storage key. Shared or dedicated. |
 | **Cloud organization** | Your team in the Calimero Cloud console: who builds, publishes and pays. |
+| **Event** | A value a call emits to an audience (everyone, the caller, accounts, a team, the organization or its admins). |
 | **Governance** | Who approves new node images, upgrades apps and approves outbound hosts on a cluster: each app's owner, or the operator. |
 | **Init arguments** | The JSON an instance's `#[app::init]` receives when the instance is created. |
+| **Live view** | A view marked `#[app::view(subscribable)]`, whose new answer the node pushes to clients watching it when what it read changes. |
 | **mero-tee release** | A signed node image, with the published measurements of each profile. |
 | **Organization** | Members with roles and nested teams on a cluster; who reaches its instances. |
 | **Package** | A signed `.mpk` release of an app: WASM services, ABI, optional frontend, manifest. |

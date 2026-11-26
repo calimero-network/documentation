@@ -216,6 +216,23 @@ Error: 422 INIT_FAILED: the app's init failed
 `#[app::init]` returned an error or trapped. `details.error` is what it ended with. Check the init arguments
 (`--params` on `meroctl instance create`, `initArgs` in mero-js) against the parameters `init` takes.
 
+### A live view refuses to be watched
+
+```text
+Error: 400 NOT_SUBSCRIBABLE: len is not a subscribable view
+Error: 422 READ_SET_UNBOUNDED: entries cannot be watched: …
+Error: 429 TOO_MANY_WATCHES: a stream holds at most 64 watches
+```
+
+- `NOT_SUBSCRIBABLE`: the view is not marked `#[app::view(subscribable)]` in the release the instance runs. Mark it,
+  rebuild and upgrade the instance. Until then, read it as an ordinary view.
+- `READ_SET_UNBOUNDED`: the view reads too much for the node to track (over 4,096 keys or 64 ranges), or calls
+  another app's view. Return a page rather than the whole collection.
+- `TOO_MANY_WATCHES`: one client watches at most 64 views of one app at once. Close the watches a screen no longer
+  shows (`watch.close()`, or unmount the component).
+
+See [Live views & events](/guide/live-views/).
+
 ### `409 FEATURE_NOT_ACTIVE`
 
 ```text
