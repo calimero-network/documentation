@@ -1,6 +1,6 @@
 ---
 title: Call it from code
-description: The KV Store's frontend on mero-js — passkey sign-in, the typed KvStoreClient that meroctl app codegen generates, calls, views, live views and events — then the Python client, the Rust client and meroctl.
+description: The KV Store's frontend on mero-js — passkey sign-in, the typed KvStoreClient that meroctl app codegen generates, calls, views, live views and events — then the Python, Swift, Kotlin and Rust clients and meroctl.
 ---
 
 import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
@@ -13,7 +13,9 @@ them, which is why you use a Calimero client rather than plain HTTP.
 | Client | For | Install |
 | --- | --- | --- |
 | **mero-js** | Browser and Node 18+ | `npm install @calimero-network/mero-js` |
-| **calimero-client-py** | Python 3.9+ | `pip install --pre calimero-client-py` |
+| **mero-py** | Python 3.9+ | `pip install --pre mero-py` |
+| **mero-swift** (MeroKit) | Swift, iOS and macOS | SwiftPM: `.package(url: "https://github.com/calimero-network/core", exact: "1.0.0-rc.38")` |
+| **mero-kotlin** | Kotlin, Android and the JVM | `implementation("network.calimero:mero-kotlin:1.0.0-rc.38")` |
 | **calimero-client** | Rust | the `calimero-client` crate in core |
 | **meroctl** | The command line | the installer from the [Quickstart](/getting-started/) |
 
@@ -85,7 +87,8 @@ A refusal is thrown as a typed error: the app's `NotFound` is an `AppError`, a t
 ### Live views
 
 A view the app marks `#[app::view(subscribable)]` can be watched instead of read: its answer arrives at once, then
-again each time what it read changes.
+again each time what it read changes. The KV Store's views are not marked; with `len` marked, this keeps a count on
+screen:
 
 ```ts
 const watch = client.watchView<string>(appId, 'len', {}, {
@@ -180,7 +183,9 @@ Name the images you trust with `--tee-profiles <profile>` and, if you need a new
 </Tabs>
 
 `meroctl app codegen --lang python` (also `swift`, `kotlin` and `openapi`) generates a typed client for the other
-languages from the same ABI.
+languages from the same ABI. For iOS and Android apps, start from the
+[mero-swift](https://calimero-network.github.io/core/clients/mero-swift/get-started/quickstart/) and
+[mero-kotlin](https://calimero-network.github.io/core/clients/mero-kotlin/get-started/quickstart/) quickstarts.
 
 ## What the clients cover
 
@@ -200,8 +205,8 @@ A local cluster sends mock quotes. Clients accept them only when told to: `allow
 local node that way). Nothing is read from the environment.
 </Aside>
 
-Full references: [mero-js](https://calimero-network.github.io/mero-js/),
-[calimero-client-py](https://calimero-network.github.io/calimero-client-py/), core's
+Every client ships with core, at core's version. Full references: [mero-js](https://calimero-network.github.io/core/clients/mero-js/),
+[mero-py](https://calimero-network.github.io/core/clients/mero-py/), [mero-swift](https://calimero-network.github.io/core/clients/mero-swift/), [mero-kotlin](https://calimero-network.github.io/core/clients/mero-kotlin/), core's
 [Call your app from a client](https://calimero-network.github.io/core/build/guides/calling-your-app/) and
 [meroctl](https://calimero-network.github.io/core/operate/meroctl/).
 

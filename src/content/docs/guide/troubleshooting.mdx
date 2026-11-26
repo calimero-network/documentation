@@ -112,9 +112,6 @@ Error: 401 UNAUTHENTICATED: sign in first
 `--fresh` starts with empty state: no accounts. `meroctl local up` forgets the sessions it saved for the old cluster,
 so the next command that needs an account has none. Sign up again (next item).
 
-With meroctl 1.0.0-rc.28 and earlier, `local up` kept the old session, and the next command answered
-`401 UNAUTHENTICATED: signature does not verify`. The fix is the same: sign in again.
-
 ### `login` with the old passkey file: `PASSKEY_UNKNOWN_HERE`
 
 ```text
@@ -130,17 +127,15 @@ rm ~/.calimero/me.json
 meroctl login --dev-passkey ~/.calimero/me.json --name me
 ```
 
-The second line of the message is from meroctl 1.0.0-rc.29.
-
-### `app install` answers `400 NO_REGISTRY`
+### `package install` answers `400 NO_REGISTRY`
 
 ```text
 Error: 400 NO_REGISTRY: this node has no registry configured (--registry-url)
 ```
 
-The node was started without a registry. `meroctl local up` gives the local cluster the public registry from core
-1.0.0-rc.26; with 1.0.0-rc.25 and earlier (or `--registry-url ""`) it has none. Update meroctl, or install your own
-package from its file: `meroctl app install --path FILE.mpk`. See
+The node was started without a registry. `meroctl local up` gives the local cluster the public registry unless it
+was started with `--registry-url ""`. Start it again without that flag, or install your own package from its file:
+`meroctl package install --path FILE.mpk`. See
 [On a node, from the registry](/guide/deploy/#on-a-node-from-the-registry).
 
 ## Calls
