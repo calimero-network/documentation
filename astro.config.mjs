@@ -126,6 +126,30 @@ export default defineConfig({
 					],
 				},
 				{
+					label: 'Why Calimero',
+					items: [
+						{ label: 'Overview', slug: 'why' },
+						{ label: 'Your data, your decision', slug: 'why/your-data' },
+						{ label: 'Open platform, private apps', slug: 'why/open-source' },
+						{ label: 'A framework, not a stack', slug: 'why/developers' },
+						{ label: 'Ship code, not images', slug: 'why/upgrades' },
+						{ label: 'Safe for AI-written code', slug: 'why/ai-sandbox' },
+						{ label: 'Serverless, pay per use', slug: 'why/serverless' },
+						{ label: 'Scaling and rebalancing', slug: 'why/scaling' },
+					],
+				},
+				{
+					label: 'Products',
+					items: [
+						{ label: 'Overview', slug: 'products' },
+						{ label: 'Confidential KV', slug: 'products/confidential-kv' },
+						{ label: 'Confidential SQL', slug: 'products/confidential-sql' },
+						{ label: 'Confidential Docs', slug: 'products/confidential-docs' },
+						{ label: 'Pipelines', slug: 'products/pipelines' },
+						{ label: 'Private Inference', slug: 'products/private-inference' },
+					],
+				},
+				{
 					label: 'Guide',
 					items: [
 						{ label: '1. The example, line by line', slug: 'guide/example' },

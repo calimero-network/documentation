@@ -1,0 +1,21 @@
+---
+title: Why Calimero
+description: What you get by building on Calimero instead of running your own stack — for the people whose data it holds, for developers, and for whoever pays the bill.
+---
+
+Calimero is a confidential cloud for collaborative apps. You ship one signed package; attested Intel TDX nodes run it as
+sandboxed WebAssembly, and nobody who operates them can read its data. These pages explain what that buys you, one
+benefit at a time. Each links to the page that explains how it works.
+
+| | Benefit | In one line |
+| --- | --- | --- |
+| **People** | [Your data, your decision](/why/your-data/) | The cloud provider, Calimero and the developer each run a part. Only the account holder sees the data and approves what changes. |
+| | [Open platform, private apps](/why/open-source/) | The client, node and image are open source. An app can stay closed, because the node shows what it can do before anyone approves it. |
+| **Developers** | [A framework, not a stack](/why/developers/) | Write state and methods in Rust. Storage, replication, encryption, sign-in and sync come with it. |
+| | [Ship code, not images](/why/upgrades/) | One attested image runs every app. An upgrade is a signed package, checked for breaking changes, with a restore point and undo. |
+| | [Safe for AI-written code](/why/ai-sandbox/) | The sandbox gives an app nothing it was not granted, so an agent's mistake stays small. |
+| **Cost and operations** | [Serverless, pay per use](/why/serverless/) | No server per service. On a shared cluster you pay per call and per byte stored, with a free allowance each month. |
+| | [Scaling and rebalancing](/why/scaling/) | Replicas spread across zones and move live onto approved nodes; adding capacity is one call. |
+
+For the products Calimero publishes on top of this (a key-value store, SQL, documents, pipelines and private
+inference), see [Products](/products/).

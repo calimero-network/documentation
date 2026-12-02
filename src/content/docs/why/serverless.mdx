@@ -1,0 +1,46 @@
+---
+title: Serverless, pay per use
+description: Why apps on Calimero have no servers to run or size, and why on a shared cluster you pay for calls, compute and storage instead of machines that sit idle.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+On a usual confidential stack every service is a machine: an image, an attested VM, running and billed around the
+clock whether anyone calls it or not. Most of those hours are idle.
+
+On Calimero an app isn't a machine. It's a WASM package that the cluster runs **only when it is called**: each call gets
+a fresh instance from a pool of precompiled components, and the instance is dropped when the call ends. Between calls
+nothing of your app runs. See [Execution](https://calimero-network.github.io/core/protocol/execution/).
+
+## What that means for you
+
+- **No servers to size.** You don't pick machine types, replicas or regions. Your instance is replicated on three
+  attested nodes for you.
+- **No image per app.** Every app on a cluster runs in the same attested node image. See
+  [Ship code, not images](/why/upgrades/).
+- **Idle costs nothing in compute.** You pay for the work your calls did, not for the hours between them.
+
+## What is metered
+
+On a **shared cluster**, usage is billed per account each month, with a free allowance on each meter first:
+
+| Meter | Unit |
+| --- | --- |
+| Mutations | Per write call |
+| Views | Per read call |
+| WASM CPU | Per vCPU-second your calls used |
+| WASM memory | Per GiB-second your calls held |
+| Outbound requests | Per request your app sent out |
+| App state and blobs | Per GB-month stored |
+| Private Inference tokens | Per token, on Calimero's own model key |
+
+A **dedicated cluster** is the other model: a flat monthly fee for a cluster of three nodes (extra nodes by the hour),
+with no request, compute, memory, outbound or storage fees on top.
+
+Current prices and free allowances are on [Calimero Cloud pricing](https://calimero.network/cloud/#pricing); the
+console's usage page shows your own meters as they grow. See [Deploy & install](/guide/deploy/#shared-and-dedicated-clusters).
+
+<Aside type="tip" title="When each makes sense">
+Spiky, early or many-small-tenant apps fit a shared cluster: you pay only for traffic. Steady heavy load, or a
+customer who wants nodes of their own, fits a dedicated cluster.
+</Aside>

@@ -1,0 +1,46 @@
+---
+title: Ship code, not images
+description: Why upgrades on Calimero are a signed package instead of a new image, attestation and migration per service — and how breaking changes are caught before they ship.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Running confidential workloads the usual way means **an image per service**: each one built, measured, attested and
+rolled out on its own, and every code change is another image. Data migrations ride along with each rollout, in a
+maintenance window.
+
+On Calimero there is **one image** (a mero-tee release) for every app on a cluster. It is built, signed and attested
+once. Your app is a signed WASM package that runs inside it, so shipping a change means publishing a package, not
+building and attesting a machine.
+
+| | Image per service | Calimero |
+| --- | --- | --- |
+| What you ship | A VM or container image per service | A signed `.mpk` |
+| Attestation | Per image, per release | The node's, once per mero-tee release |
+| Rollout | Replace machines, move data | The node swaps the code; state stays where it is |
+| Breaking changes | Found in production | `meroctl app abi diff` and `app check` before you ship |
+| Going back | Restore a backup | `meroctl instance undo`, within 7 days |
+
+## How an upgrade works
+
+1. **Check.** `meroctl app abi diff OLD NEW` lists what changed between two releases and fails when a change breaks
+   existing callers. `meroctl app pack --previous last.mpk` runs the same check when you pack.
+   `meroctl app check --against last.mpk` shows what the people running the app will see, and
+   `--fail-on egress` fails the build if the release adds a destination. See [App interface](https://calimero-network.github.io/core/build/app-abi/).
+2. **Publish.** The registry and every node verify the publisher's signature.
+3. **Approve.** The app's owners approve on the [consent page](/why/your-data/#the-consent-page), or an update policy
+   they set applies it.
+4. **Apply.** The node takes a **restore point** first, then moves the instance to the new code. Many instances can
+   move in one upgrade run, and an instance can skip straight to the newest release.
+5. **Undo, if needed.** For 7 days, `meroctl instance undo` returns the instance to the release it ran and to its
+   restore point's state.
+
+<Aside type="caution" title="Code-only upgrades">
+An upgrade replaces code, not data: there are no migration scripts. The new version must read the state the old one
+wrote, so change state additively (new fields, new collections). The state version each release declares is shown on
+the consent page. See [Upgrades & state](https://calimero-network.github.io/core/build/migrations/).
+</Aside>
+
+The node image itself is upgraded the same way: a new mero-tee release joins as new nodes, which get keys to an app's
+data only after the release is approved (by the app's publisher on a dedicated cluster, by Calimero on a shared one). See
+[Your data, your decision](/why/your-data/).

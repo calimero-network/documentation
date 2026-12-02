@@ -1,0 +1,78 @@
+---
+title: Products
+description: Ready-made confidential services Calimero publishes and runs for you — a key-value store, SQL, a document store, pipeline modules and private inference — what each is for and how you reach it.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+A Calimero **product** is a ready-made app package that Calimero writes, signs and publishes to the
+[app registry](https://apps.calimero.network). It runs like any other app: as a sandboxed WASM component on
+attested Intel TDX nodes, its state sealed so that nobody operating the cluster can read it. You don't build or
+pack anything. You create one from the [Cloud console](https://cloud.calimero.network/signin) with your passkey,
+and the instance is yours: it belongs to your account, and only its organization's owner or admins can upgrade it.
+Your own apps can also use a product, and get one created with each of their instances.
+
+| Product | What it's for | How you reach it |
+| --- | --- | --- |
+| [Confidential KV](/products/confidential-kv/) | Keys and values only the people, apps and API keys a bucket grants can read | Console (**KV stores**), the `@calimero-network/confidential-kv` client, another Calimero app, `meroctl call` |
+| [Confidential SQL](/products/confidential-sql/) | SQL over tables where each caller reads through its own policy: columns hidden or hashed, rows filtered, aggregates only | Console (**SQL**), mero-js or any Calimero client, `meroctl call` |
+| [Confidential Docs](/products/confidential-docs/) | A document store with MongoDB's query and update language, behind per-field policies | Console (**Document stores**), mero-js or any Calimero client |
+| [Pipelines](/products/pipelines/) | Prebuilt compute modules (PDF extraction, PII redaction, ONNX scoring, table split and merge, reports) to chain over sealed files | A pipeline in your package, run from the console's **Pipelines** page or `meroctl` |
+| [Private Inference](/products/private-inference/) | Chat completions from private models, with one approved outbound host and per-caller token limits | Console (**Inference**), mero-js or any Calimero client, another Calimero app |
+
+<Aside type="note">
+Confidential SQL and Confidential Docs are early releases: each page says what is not there yet.
+</Aside>
+
+## Standalone or part of your app
+
+A product instance is one of two kinds:
+
+- **Standalone.** You create it in the console, for your own use (in a new organization of its own) or for one of
+  your apps (in that app's organization, so the app can be granted access). The console lists it under
+  **Services** and gives it its own pages, such as access, connect and audit.
+- **Part of an app.** Your app's release declares that it `uses` the product with `mode = "create"`, and the cluster
+  creates one with each instance of your app. That instance is its admin, it is upgraded with your app and deleted
+  with it. The console shows it read-only on your instance's page.
+
+## Who can read what
+
+Every product follows the same rules, set out on each product's page:
+
+- **Calimero, as operator, reads no data.** It can stop or delete an instance, and it sees what each app runs, but it
+  reads a product's data only as a person or key the product grants.
+- **Only people change access.** Granting, revoking and setting policies are passkey-confirmed steps, and every one
+  is in the product's audit log. API keys and apps never change who can read what.
+- **Only the instance's organization upgrades it.** Every product declares `upgrades = "owner"`, so neither Calimero
+  nor the publisher can put new code in front of your data.
+- **The cluster's rules still decide which node software may run.** On a shared cluster Calimero approves node
+  images for every tenant on it; on a dedicated cluster, by default, the app's publisher or the store's owner does.
+  The console marks a cluster where Calimero cannot approve node images alone with **Calimero cannot read this**. See
+  the [security model](/security/).
+
+## Pricing
+
+A product instance is billed as an app: by the calls, views, compute and storage it uses on a shared cluster, or
+within the flat fee of a dedicated one. The Calimero 1.0 prices:
+
+| Shared cluster meter | Price | Free each month |
+| --- | --- | --- |
+| Calls (mutations) | $1.00 per 1M | 1M |
+| Views | $0.20 per 1M | 5M |
+| WASM CPU | $0.00004 per vCPU-second | 180,000 vCPU-seconds |
+| WASM memory | $0.000004 per GiB-second | 360,000 GiB-seconds |
+| Outbound requests | $1.00 per 1M | 100,000 |
+| App state | $0.50 per GB-month | 1 GB-month |
+| Files and blobs | $0.10 per GB-month | 5 GB-months |
+
+A dedicated cluster is $1,200 a month for three nodes, plus $0.55 an hour for each extra node, with no usage fees.
+The one exception is Private Inference: tokens sent on Calimero's model provider key are billed per model on every
+cluster, dedicated ones included. See [Private Inference](/products/private-inference/#pricing) and
+[Calimero Cloud pricing](https://calimero.network/cloud/#pricing).
+
+## Further reading
+
+- [Deploy & install](/guide/deploy/): shared and dedicated clusters, passkeys and instances
+- [Organizations & access](/concepts/organizations/): who reaches an instance
+- [Call it from code](/guide/clients/): the clients every product is reached with
+- [Security model](/security/) and [Verify a cluster](/security/verify/)

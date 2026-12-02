@@ -1,0 +1,53 @@
+---
+title: A framework, not a stack
+description: Why building on Calimero is simpler than assembling servers, a database, sync, auth and key management yourself — the app model, the tooling and the loop from first line to production.
+---
+
+On a usual stack, a collaborative app is a server, a database, a sync layer, an auth service, a secrets store and the
+glue between them. On Calimero it's one Rust crate: you write the state and the methods, and the node does the rest.
+
+## What you write, and what you don't
+
+| You write | The node handles |
+| --- | --- |
+| State as a struct of collections (`UnorderedMap`, `Table`, `Counter`, ...) | Storing it, encrypted, replicated by a Raft log across three attested nodes |
+| Methods: `&self` for reads, `&mut self` for writes | Ordering every write, serving reads, returning a receipt |
+| Events with `env::emit` | Delivering them live to the right people |
+| `env::caller()` checks | Passkey sign-in, sessions, scoped API keys, organizations and teams |
+| A `#[app::every("1m")]` method | Firing it once per period, on the leader |
+| An outbound request | Checking the host was approved, filling in secrets, redacting them from the answer |
+
+```rust
+#[derive(Record)]
+#[table(key = "id", search = ["title", "body"])]
+pub struct Note { pub id: String, pub title: String, pub body: String }
+```
+
+That one attribute gives you a primary key and full-text search over two fields. Indexes, unique constraints and
+maintained counts are a line each. See [Collections](https://calimero-network.github.io/core/build/collections/).
+
+There is no CRDT to design and no merge code: an instance's writes go through one replicated log, so a later write
+simply replaces an earlier one. See [the example, line by line](/guide/example/).
+
+## The loop
+
+```bash
+brew install calimero-network/tap/meroctl
+meroctl app new my-app            # a working app, with AGENTS.md for your coding agent
+meroctl local dev my-app          # local cluster, rebuilds on save, frontend dev server
+meroctl local test my-app         # the app's tests and scenarios on the real engine
+```
+
+- **Tests on the real engine.** `TestApp` runs your methods on the same WASM engine the node uses, with callers,
+  organizations and failures, in plain `cargo test`. See [Testing](https://calimero-network.github.io/core/build/testing/).
+- **A local cluster.** `meroctl local up --nodes 3` runs the published node image on your machine.
+- **Typed clients for free.** `meroctl app codegen` reads the interface your component embeds and writes a client in
+  TypeScript, Python, Swift or Kotlin, plus an OpenAPI document. See [Call it from code](/guide/clients/).
+- **One package.** `meroctl app pack --frontend DIR` signs the logic and the UI together; the signature covers both.
+  See [Package & publish](/guide/publish/).
+
+## What you don't operate
+
+No servers to size, no database to back up, no keys to rotate by hand, no TLS to terminate, no on-prem edition to
+ship. On Calimero Cloud, Calimero runs the nodes; your customers check each node's attestation themselves. See
+[Serverless, pay per use](/why/serverless/) and [Ship code, not images](/why/upgrades/).

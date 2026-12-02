@@ -1,0 +1,36 @@
+---
+title: Scaling and rebalancing
+description: How a Calimero cluster grows, how app replicas are spread and moved live across zones, and why a move never sends data to an image nobody approved.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Scaling a confidential service usually means provisioning a new TDX VM, attesting it by hand, copying keys onto it
+and moving data in a maintenance window. On Calimero a new node attests itself to get its keys, and the cluster moves
+replicas onto it while the apps keep serving.
+
+## How a cluster grows
+
+1. **A node is added.** It boots the attested image and gets the cluster's storage key from mero-kms only after its
+   attestation matches the signed release.
+2. **The rebalancer moves replicas.** Calimero's rebalancer reads the cluster's placement (ids and counts only, never
+   app data) and makes one move at a time, in this order:
+   - **drain** nodes that are leaving,
+   - **replicate** each app up to three replicas (or as many eligible nodes as there are),
+   - **balance** apps evenly across nodes and zones.
+3. **The move is live.** The new node joins the app's Raft group as a learner, catches up, and becomes a voter; the
+   node it replaces then stops the group and deletes its copy. Reads and writes continue throughout. See
+   [Replica moves](https://calimero-network.github.io/core/protocol/replication/#replica-moves).
+4. **Drained nodes go away.** A node that has been drained and holds no replica is removed, and its VM deleted.
+
+## Moves follow your approvals
+
+A move is how data would reach a new machine, so it obeys the same rule as anything else: an app's replica can move
+only onto a node running a release approved for that app. A node on an unapproved image is skipped, and the app stays
+where it is. See [Your data, your decision](/why/your-data/) and [The operator & the Ops API](https://calimero-network.github.io/core/protocol/operator/).
+
+<Aside type="note" title="Autoscaling is on the roadmap">
+Today Calimero adds nodes to a shared cluster when capacity calls for it, and the rebalancer spreads the load
+automatically. Adding and removing nodes on its own as traffic rises and falls is planned; the rebalancing it relies on
+is already in place.
+</Aside>
