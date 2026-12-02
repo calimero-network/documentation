@@ -1,0 +1,45 @@
+---
+title: Open platform, private apps
+description: Why the client, the node and the node image are open source, and why an app built on them can stay closed source without asking anyone to trust it blindly.
+---
+
+Calimero is split in two on purpose:
+
+| Layer | What it is | Source |
+| --- | --- | --- |
+| **Client** | mero-js, mero-py, mero-swift, mero-kotlin: verify a node, open the sealed channel, sign in | Open source (Apache-2.0) |
+| **Node** | `merod` and `calimero-node`: the sandbox, sealing, replication, the consent page | Open source (Apache-2.0) |
+| **Image** | mero-tee: the TDX image every node boots, with published, signed measurements | Open source |
+| **Your app** | Your WASM and frontend, in a signed package | Yours to open or keep closed |
+
+## Why the platform is open
+
+The three layers that hold, run and reach your data are the ones you'd otherwise have to take on trust.
+
+- **The image.** Each mero-tee release publishes its measurements, signed with Sigstore. A node's attestation must
+  match them before it gets any keys, and anyone can check a running node against them, for example at
+  [verify.calimero.network](https://verify.calimero.network). See [Attestation](/security/attestation/).
+- **The node.** It enforces every rule: what an app may import, what it may send out, who may approve what. You can
+  read the code that stands between apps and your data.
+- **The client.** It verifies the node's attestation and opens the sealed channel before any data leaves your device.
+
+## Why your app doesn't have to be
+
+You can't read a closed app's code. But the node reads what it **can do**, and that is what you approve.
+
+When an app asks to be updated, the node compares the two signed packages: the manifests and the interface description
+each WASM component carries. The [consent page](/why/your-data/#the-consent-page), served by the node and not by the app,
+then shows:
+
+- the destinations it may send data to, and which are new;
+- new sign-in addresses (a page there could act in the app as you);
+- methods added, removed, or now callable without signing in;
+- whether the stored data's version changed;
+- whether it's signed by the same publisher key as the version you run.
+
+The app can't change what the page shows, and the sandbox enforces it afterwards: an app can't reach a host nobody
+approved, open a socket or read the node's files. A closed app can still mishandle data inside the permissions it has,
+as any app can. What it can't do is quietly gain new ones.
+
+Publishers can run the same check before they ship: `meroctl app check --against last.mpk` prints what the people
+running the app will see. See [meroctl](https://calimero-network.github.io/core/operate/meroctl/).

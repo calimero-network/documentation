@@ -1,0 +1,70 @@
+---
+title: Your data, your decision
+description: Who can see what on Calimero — the cloud provider, Calimero, the developer and the person using the app — and why the app's owners approve every change to it with a passkey.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Four parties touch an app on Calimero. Each runs a part of it. Only one of them sees the data.
+
+| Party | Sees the data | Changes the app | Changes the node image | What it can do |
+| --- | --- | --- | --- | --- |
+| **Cloud provider** | No: memory is encrypted by Intel TDX, disks are sealed | No | No | Run, stop and restart machines |
+| **Calimero, the operator** | No: counts, ids and replication status only | No | On a shared cluster, approves signed releases; on a dedicated one, no | Add nodes, move replicas onto approved nodes, take sealed backups |
+| **The developer** | No: publishing a package gives no route into anyone's instance | Publishes a signed release; doesn't install it | On a dedicated cluster, approves node releases for its app | Publish signed releases |
+| **You, the account holder** | Yes, through the app | Approve with your passkey | On a dedicated cluster, until the publisher's key is bound | Decide every change to your app and where its data goes |
+
+The full table, with the network, other tenants and API keys, is on the [security model](/security/) page.
+
+## The provider can't look inside
+
+Each node runs in an Intel TDX virtual machine. The host can stop it, but can't read its memory. A node gets its
+storage key only after its attestation matches a signed release, and everything it writes to disk is sealed under that
+key. Your client checks the same attestation before it sends anything. See [Verify a cluster](/security/verify/).
+
+## The operator has no read path
+
+The operator's API is built for running machines: registering nodes, moving replicas, quotas, sealed backups, counts.
+No route in it returns app state, and the operator can't sign in as anyone. See
+[The operator & the Ops API](https://calimero-network.github.io/core/protocol/operator/).
+
+## Nothing changes until you say yes
+
+Two decisions always belong to the app's owners, and each is approved with a fresh passkey assertion that the node
+records as consent:
+
+1. **An app upgrade.** "Update Team notes to version 1.5.0." Approved by the app's organization's owners or admins.
+2. **A new destination.** "Allow Team notes to send data to api.openai.com." Until it is approved, the app's outbound
+   request is refused.
+
+A third decision, **which node image may hold the data**, depends on the cluster. A new mero-tee release joins as new
+nodes, and they get no app's data until the release is approved: "Allow server version 2.3.131 to hold Acme's data."
+On a **dedicated cluster**, by default, the app's publisher approves it (the organization its signing key is bound to,
+or the instance's owner until then), with a passkey and the `APPROVE_RELEASES` capability. On Calimero Cloud's
+**shared clusters**, Calimero approves node releases for every tenant. Either way, a node gets keys only when its
+attestation matches a signed release's published measurements.
+
+Owners can also set an **update policy**: for example, let an update apply on its own after a hold of 24 hours or more
+when no data leaves Calimero before or after it, or require a second approver for risky ones. By default nothing updates
+on its own. See [Update policies](https://calimero-network.github.io/core/protocol/upgrades/#update-policies).
+
+## The consent page
+
+An app can't ask for your passkey itself: its page is the publisher's code and could show one thing while asking you
+to sign another. So the app asks the **node**, and the node serves the approval page on its own address. It shows:
+
+- who is asking, and the publisher, in plain words;
+- what not to miss: new destinations, a new sign-in address, methods anyone can call without signing in, a different
+  publisher key, removed features;
+- a confirmation code that must match the one in the app that sent you;
+- **Approve with passkey** and **Decline**.
+
+The passkey signs exactly what the page showed. Decline, and nothing moves. See
+[The consent page](https://calimero-network.github.io/core/protocol/consent-page/).
+
+<Aside type="note" title="Who decides is fixed when a cluster is created">
+A cluster gives each decision (node releases, app upgrades, outbound hosts) to `owner` or `operator`. The choice is
+set at genesis and bound into every node's attestation, so a client sees which one it is talking to. Calimero Cloud
+gives node releases to the operator on shared clusters and to the owner on dedicated ones; app upgrades and outbound
+hosts stay with the app's owners on both. See [Governance](https://calimero-network.github.io/core/protocol/governance/).
+</Aside>
