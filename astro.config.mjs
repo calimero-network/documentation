@@ -133,6 +133,7 @@ export default defineConfig({
 						{ label: 'Open platform, private apps', slug: 'why/open-source' },
 						{ label: 'A framework, not a stack', slug: 'why/developers' },
 						{ label: 'Ship code, not images', slug: 'why/upgrades' },
+						{ label: 'The monolith hybrid', slug: 'why/monolith-hybrid' },
 						{ label: 'Safe for AI-written code', slug: 'why/ai-sandbox' },
 						{ label: 'Serverless, pay per use', slug: 'why/serverless' },
 						{ label: 'Scaling and rebalancing', slug: 'why/scaling' },
