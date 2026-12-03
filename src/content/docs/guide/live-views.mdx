@@ -56,7 +56,7 @@ Add `subscribable` to a view's attribute:
 ### What a live view should read
 
 The node tracks what the view read, so that set must stay small: at most 4,096 keys, 64 ranges (a range is one
-iteration over a collection, however many entries it returns), and no views of other apps. A view that reads more
+iteration over a collection, however many entries it returns), 256 KiB of keys, and no views of other apps. A view that reads more
 cannot be watched (`422 READ_SET_UNBOUNDED`); one that grows past the limit while watched ends with
 `read-set-unbounded`. Return one page of a collection, as the KV Store's `entries` does, rather than all of it.
 
@@ -126,7 +126,7 @@ the watch. `--limit N` stops after `N` updates.
 | A view's interval (the app sets it) | 250 ms to 10 s, default 1 s |
 | A client's `intervalMs` | Only longer than the app's, up to 10 s |
 | An answer pushed whole | 64 KiB (past it, a notice and a read) |
-| What a watched view reads | 4,096 keys and 64 ranges, no other apps' views |
+| What a watched view reads | 4,096 keys, 64 ranges and 256 KiB of keys; no other apps' views |
 | A watched view's arguments | 4 KiB (`413 ARGS_TOO_LARGE`) |
 | Watches on one connection (one app, one client) | 64 (`429 TOO_MANY_WATCHES`) |
 | Reconnecting to the same watches | Within 30 s |
