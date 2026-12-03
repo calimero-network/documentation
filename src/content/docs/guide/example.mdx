@@ -44,13 +44,13 @@ edition = "2021"
 crate-type = ["cdylib"]
 
 [dependencies]
-calimero-sdk = { git = "https://github.com/calimero-network/core", tag = "1.0.0-rc.23" }
+calimero-sdk = { git = "https://github.com/calimero-network/core", tag = "1.0.0-rc.40" }
 
 # The harness (`TestApp`, `run_scenario`) and the builder the tests build this
 # crate with, for `cargo test` on the host only.
 [target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
-calimero-sdk       = { git = "https://github.com/calimero-network/core", tag = "1.0.0-rc.23", features = ["testing"] }
-calimero-app-build = { git = "https://github.com/calimero-network/core", tag = "1.0.0-rc.23" }
+calimero-sdk       = { git = "https://github.com/calimero-network/core", tag = "1.0.0-rc.40", features = ["testing"] }
+calimero-app-build = { git = "https://github.com/calimero-network/core", tag = "1.0.0-rc.40" }
 serde_json = "1"
 
 [package.metadata.calimero]
@@ -61,7 +61,7 @@ author = "Calimero"
 icon = "../app/public/icon-512.png"
 category = "developer-tools"
 tags = ["example", "reference", "kv"]
-min-runtime-version = "1.0.0-rc.20"
+min-runtime-version = "1.0.0-rc.40"
 frontend-dir = "../app/dist"
 
 [workspace]
@@ -170,6 +170,9 @@ A method marked `#[app::view]` that takes `&self` is a **view**: a read that nev
 `u64` and `i64` travel as decimal strings, so no JavaScript client loses precision: `len` answers `"2"`, not `2`.
 `entries` returns at most 1,000 entries, one page of the map. Calling a call as a view is refused with `NotAView`.
 
+A view marked `#[app::view(subscribable)]` is also a **live view**: clients watch it, and the node pushes its new
+answer whenever what it read changes, so a frontend never polls. See [Live views & events](/guide/live-views/).
+
 ### Events
 
 ```rust
@@ -189,7 +192,8 @@ pub enum Event {
 
 `env::emit(event, Audience::All)` sends an event to everyone the instance reaches. It is delivered only if the call
 succeeds, and it comes back in the call's answer (`events`) and on the instance's event stream
-(`meroctl instance watch kv`). `remove` and `clear` emit nothing when there was nothing to remove: an event announces a
+(`meroctl instance watch kv`). Other audiences narrow it to the caller, named accounts, a team, or the organization's
+members or admins ([Events and audiences](/guide/live-views/#events-and-audiences)). `remove` and `clear` emit nothing when there was nothing to remove: an event announces a
 change that happened.
 
 ### Errors

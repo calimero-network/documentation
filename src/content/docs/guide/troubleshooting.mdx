@@ -112,9 +112,6 @@ Error: 401 UNAUTHENTICATED: sign in first
 `--fresh` starts with empty state: no accounts. `meroctl local up` forgets the sessions it saved for the old cluster,
 so the next command that needs an account has none. Sign up again (next item).
 
-With meroctl 1.0.0-rc.28 and earlier, `local up` kept the old session, and the next command answered
-`401 UNAUTHENTICATED: signature does not verify`. The fix is the same: sign in again.
-
 ### `login` with the old passkey file: `PASSKEY_UNKNOWN_HERE`
 
 ```text
@@ -130,17 +127,15 @@ rm ~/.calimero/me.json
 meroctl login --dev-passkey ~/.calimero/me.json --name me
 ```
 
-The second line of the message is from meroctl 1.0.0-rc.29.
-
-### `app install` answers `400 NO_REGISTRY`
+### `package install` answers `400 NO_REGISTRY`
 
 ```text
 Error: 400 NO_REGISTRY: this node has no registry configured (--registry-url)
 ```
 
-The node was started without a registry. `meroctl local up` gives the local cluster the public registry from core
-1.0.0-rc.26; with 1.0.0-rc.25 and earlier (or `--registry-url ""`) it has none. Update meroctl, or install your own
-package from its file: `meroctl app install --path FILE.mpk`. See
+The node was started without a registry. `meroctl local up` gives the local cluster the public registry unless it
+was started with `--registry-url ""`. Start it again without that flag, or install your own package from its file:
+`meroctl package install --path FILE.mpk`. See
 [On a node, from the registry](/guide/deploy/#on-a-node-from-the-registry).
 
 ## Calls
@@ -215,6 +210,23 @@ Error: 422 INIT_FAILED: the app's init failed
 
 `#[app::init]` returned an error or trapped. `details.error` is what it ended with. Check the init arguments
 (`--params` on `meroctl instance create`, `initArgs` in mero-js) against the parameters `init` takes.
+
+### A live view refuses to be watched
+
+```text
+Error: 400 NOT_SUBSCRIBABLE: len is not a subscribable view
+Error: 422 READ_SET_UNBOUNDED: entries cannot be watched: …
+Error: 429 TOO_MANY_WATCHES: a stream holds at most 64 watches
+```
+
+- `NOT_SUBSCRIBABLE`: the view is not marked `#[app::view(subscribable)]` in the release the instance runs. Mark it,
+  rebuild and upgrade the instance. Until then, read it as an ordinary view.
+- `READ_SET_UNBOUNDED`: the view reads too much for the node to track (over 4,096 keys, 64 ranges or 256 KiB of keys), or calls
+  another app's view. Return a page rather than the whole collection.
+- `TOO_MANY_WATCHES`: one client watches at most 64 views of one app at once. Close the watches a screen no longer
+  shows (`watch.close()`, or unmount the component).
+
+See [Live views & events](/guide/live-views/).
 
 ### `409 FEATURE_NOT_ACTIVE`
 

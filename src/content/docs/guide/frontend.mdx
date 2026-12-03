@@ -136,9 +136,9 @@ organization's members with the right to manage applications, or else the accoun
 release.
 
 ```bash
-meroctl app origins add com.example.notes https://notes.example.com
-meroctl app origins list com.example.notes
-meroctl app origins remove com.example.notes https://notes.example.com
+meroctl package origins add com.example.notes https://notes.example.com
+meroctl package origins list com.example.notes
+meroctl package origins remove com.example.notes https://notes.example.com
 ```
 
 Registering is approved with the manager's passkey. On a development cluster pass `--dev-passkey FILE`; without one
@@ -187,7 +187,7 @@ cluster serves it. The local cluster serves frontends under `localhost` on the n
 ```bash
 pnpm -F kv-store build
 meroctl app pack apps/kv-store/logic --app-version 1.0.0
-meroctl app install --path apps/kv-store/logic/dist/com.calimero.kv-store-1.0.0.mpk
+meroctl package install --path apps/kv-store/logic/dist/com.calimero.kv-store-1.0.0.mpk
 ```
 
 Then open `http://{label}.localhost:2501/`, with the label from the command above, and sign in there. A local package may be signed with the development key; the registry refuses it

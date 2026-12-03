@@ -13,8 +13,10 @@ description: The terms these docs use, and where the full reference for each par
 | **Attestation** | A TDX quote proving which image a node runs, bound to a key only that node holds. |
 | **Cluster** | A set of `merod` nodes sharing one system state and one storage key. Shared or dedicated. |
 | **Cloud organization** | Your team in the Calimero Cloud console: who builds, publishes and pays. |
+| **Event** | A value a call emits to an audience (everyone, the caller, accounts, a team, the organization or its admins). |
 | **Governance** | Who approves new node images, upgrades apps and approves outbound hosts on a cluster: each app's owner, or the operator. |
 | **Init arguments** | The JSON an instance's `#[app::init]` receives when the instance is created. |
+| **Live view** | A view marked `#[app::view(subscribable)]`, whose new answer the node pushes to clients watching it when what it read changes. |
 | **mero-tee release** | A signed node image, with the published measurements of each profile. |
 | **Organization** | Members with roles and nested teams on a cluster; who reaches its instances. |
 | **Package** | A signed `.mpk` release of an app: WASM services, ABI, optional frontend, manifest. |
@@ -31,7 +33,7 @@ description: The terms these docs use, and where the full reference for each par
 | The full SDK: macros, collections, storage, advanced patterns | [Core reference · Build](https://calimero-network.github.io/core/build/) |
 | Running your own nodes: `merod`, configuration, deployment | [Core reference · Operate](https://calimero-network.github.io/core/operate/) |
 | `meroctl` commands | [meroctl reference](https://calimero-network.github.io/core/operate/meroctl/) |
-| The JavaScript client | [mero-js docs](https://calimero-network.github.io/mero-js/) |
-| The Python client | [calimero-client-py docs](https://calimero-network.github.io/calimero-client-py/) |
+| The client SDKs: JavaScript, Python, Swift, Kotlin | [Core reference · Clients](https://calimero-network.github.io/core/clients/): [mero-js](https://calimero-network.github.io/core/clients/mero-js/), [mero-py](https://calimero-network.github.io/core/clients/mero-py/), [mero-swift](https://calimero-network.github.io/core/clients/mero-swift/), [mero-kotlin](https://calimero-network.github.io/core/clients/mero-kotlin/) |
+| React hooks and components | [mero-react](https://github.com/calimero-network/core/tree/master/sdks/components/mero-react) |
 | Example apps | [calimero-network/apps](https://github.com/calimero-network/apps) |
 | The app registry | [apps.calimero.network](https://apps.calimero.network) |

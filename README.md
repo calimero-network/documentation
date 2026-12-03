@@ -7,7 +7,7 @@ Live at **[docs.calimero.network](https://docs.calimero.network)**
 ## Contents
 
 - **Start here** — the home page (what Calimero is, two lines to a local cluster) and the quickstart: run a node, clone the example app, build, deploy, call
-- **Guide**, one path in order — 1. the example (the KV Store) line by line, 2. calling it from code (mero-js, Python, Rust, meroctl), 3. packaging and publishing to the registry, 4. deploying on Calimero Cloud and installing on a node from the registry
+- **Guide**, one path in order — 1. the example (the KV Store) line by line, 2. calling it from code (mero-js, Python, Rust, meroctl), 3. packaging and publishing to the registry, 4. deploying on Calimero Cloud and installing on a node from the registry; then live views and event audiences, serving a frontend, troubleshooting
 - **Why Calimero** — the benefits one page each: who sees what and the consent page, open platform with private apps, the framework, code-only upgrades, the monolith hybrid, the sandbox for AI-written code, serverless pricing, scaling and rebalancing
 - **Products** — the products Calimero publishes: Confidential KV, SQL and Docs, Pipelines and Private Inference
 - **Concepts** — how Calimero works, what an app sees on a cluster, organizations and access
