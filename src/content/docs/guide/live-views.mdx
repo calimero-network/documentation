@@ -8,6 +8,7 @@ import { Aside } from '@astrojs/starlight/components';
 A view answers once. A **live view** keeps answering: the node remembers what the view read, runs it again only when
 one of those things changes, and pushes the new answer to every client watching it. A screen built on live views
 never polls and never re-reads a view after each event.
+Live views need nodes on merod 1.0.0-rc.40 or later.
 
 ## Mark a view live
 
