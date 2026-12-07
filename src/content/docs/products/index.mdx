@@ -1,6 +1,6 @@
 ---
 title: Products
-description: Ready-made confidential services Calimero publishes and runs for you — a key-value store, SQL, a document store, pipeline modules and private inference — what each is for and how you reach it.
+description: Ready-made confidential services Calimero publishes and runs for you — a key-value store, SQL, a document store, file storage, pipeline modules and private inference — what each is for and how you reach it.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -17,6 +17,7 @@ Your own apps can also use a product, and get one created with each of their ins
 | [Confidential KV](/products/confidential-kv/) | Keys and values only the people, apps and API keys a bucket grants can read | Console (**KV stores**), the `@calimero-network/confidential-kv` client, another Calimero app, `meroctl call` |
 | [Confidential SQL](/products/confidential-sql/) | SQL over tables where each caller reads through its own policy: columns hidden or hashed, rows filtered, aggregates only | Console (**SQL**), mero-js or any Calimero client, `meroctl call` |
 | [Confidential Docs](/products/confidential-docs/) | A document store with MongoDB's query and update language, behind per-field policies | Console (**Document stores**), mero-js or any Calimero client |
+| [Private Blob Storage](/products/private-blob-storage/) | Files only the people, apps and API keys a bucket grants can read, with expiring download links | Console (**Blob stores**), mero-js or any Calimero client |
 | [Pipelines](/products/pipelines/) | Prebuilt compute modules (PDF extraction, PII redaction, ONNX scoring, table split and merge, reports) to chain over sealed files | A pipeline in your package, run from the console's **Pipelines** page or `meroctl` |
 | [Private Inference](/products/private-inference/) | Chat completions from private models, with one approved outbound host and per-caller token limits | Console (**Inference**), mero-js or any Calimero client, another Calimero app |
 

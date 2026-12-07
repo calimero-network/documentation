@@ -1,0 +1,166 @@
+---
+title: Private Blob Storage
+description: File storage the operator cannot read - buckets, grants, uploads, download links, public files, the downloads-from-outside switch, and its limits.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Private Blob Storage holds files that only the principals a bucket grants can read: people, API keys and apps in the same organization.
+Use it for documents, exports, media and backups your team or your backend reads, or for files each person keeps to themselves.
+It works like an object store: buckets hold files, a file is uploaded in parts and read as a stream, and a signed link lets someone download one file for a while.
+It is the package `com.calimero.confidential-blob`.
+
+## Why it's confidential
+
+- **Calimero cannot read files or push new code.** The store declares `upgrades = "owner"`: only an owner or admin of the store's organization upgrades it, with a passkey.
+- **The store decides every read and write.** The node keeps a file's bytes, sealed to the attested node; the store keeps only references to them, and checks the caller's grants before a byte is stored or streamed.
+- **Nothing leaves the organization until you say so.** Links and public files open for no one outside the organization until its owner turns on **Downloads from outside**, and the node logs every download it then serves.
+- **Every access change is on record.** Granting, revoking, approving a public file and ending links are passkey steps, and every one is in the audit log.
+
+This holds within the cluster's rules: on a shared cluster Calimero approves which node images run every tenant's code; on a dedicated cluster, by default, the app's publisher or the store's owner does.
+See the [security model](/security/).
+
+<Aside type="caution">
+JavaScript that runs with a signed-in person's session, on your site, including any third-party script on the page, calls the store as that person and reads what they can, their private files included.
+The store cannot tell such a call from the person's own.
+</Aside>
+
+## Core concepts
+
+| Term | What it is |
+| --- | --- |
+| **Bucket** | A set of files with its own grants, type and limits. A new store has a bucket called `default`. |
+| **File** | An object with an id, a name, a size, a content type, a SHA-256 and your own metadata. The id is `obj_` and 32 hex digits, chosen by the store; the name is only a label, and two files may share one. |
+| **Principal** | Who a grant is for: `account:<id>`, `key:<api key id>`, `app:<app id>`, `team:<id>` or `role:<guest\|member\|admin\|owner>`. |
+| **Grant** | One right for one principal on one bucket: `read`, `write` or `admin`. They are independent: `write` does not imply `read`. |
+| **Preset** | `setAccess` sets a principal's rights in one step: `view` (read), `edit` (read and write), `manage` (all three) or `none`. |
+| **Store admins** | The owner, plus accounts the owner adds. They hold every right on every bucket without grants, and create buckets. |
+| **Link** | A signed token that downloads one file until it expires, at most 7 days, without signing in. |
+
+The access rules are [Confidential KV's](/products/confidential-kv/#core-concepts): an API key acts only through grants to its own `key:<id>`, and only people change access.
+
+### Bucket types
+
+| Type | Use it for | Who reads files |
+| --- | --- | --- |
+| **Shared** (no flags) | Files the store's owner and admins may read, shared with the people, keys and apps you grant | Store admins and grantees |
+| **`passkeyWrites`** | The same, where every change to a file is a person's passkey-confirmed act; apps and keys only read | Store admins and grantees |
+| **`servicesOnly`** | Files only your backend touches, through API keys and apps | Only keys and apps granted on it; people manage access but read no files |
+| **`private`** | Each person's own files: every account has its own space, so two people can both keep `report.pdf` and never see each other's | Each person, their own files only; no key, app or admin reads them |
+
+## Use it
+
+<Steps>
+
+1. In the console, open **Blob stores** under **Services** and press **New blob store**.
+   Pick the cluster and who it is for: your own use, or one of your apps' organizations.
+   Confirm with your passkey; the store belongs to your account.
+2. On the store's **Access** tab, create buckets and grant people, teams and roles.
+   Upload, browse, rename and delete files on the **Files** tab.
+3. On the **Connect** tab, choose who is calling: a server or script (an API key granted on the buckets you pick), a web page where people sign in with their own passkeys, or another app in your organization.
+   It writes the code with your store's values.
+
+</Steps>
+
+From code, with [mero-js](/guide/clients/).
+`client` is a connected `CalimeroClient`, signed in with an API key or a person's passkey, and `app` is the store's app id from the **Connect** tab:
+
+```ts
+// Upload: begin, send each part as a call's byte body, then commit
+const { result: begun } = await client.apps.call({
+  app, method: 'beginPut', args: { bucket: 'reports', size: String(bytes.length), name: 'report.pdf' },
+});
+for (let k = 0; k < begun.parts; k++) {
+  const part = bytes.subarray(k * begun.partBytes, (k + 1) * begun.partBytes);
+  await client.callWithBody(app, 'putPart', { uploadId: begun.uploadId, k }, part);
+}
+const { result: file } = await client.apps.call({ app, method: 'commitPut', args: { uploadId: begun.uploadId } });
+
+// Download, as the bytes arrive; add range: { start: '0', end: '1048576' } for part of the file
+const parts = [];
+for await (const chunk of client.viewStream(app, 'get', { bucket: 'reports', id: file.id })) parts.push(chunk);
+
+// List the files whose names start with 2026/q3/
+const { result: page } = await client.apps.view({ app, method: 'list', args: { bucket: 'reports', prefix: '2026/q3/' } });
+```
+
+A file of up to 16 MiB can also go up in one call, `put`, with the bytes as its body.
+`viewStream` checks each part against its stored hash as it arrives, and the whole file against its SHA-256 at the end.
+
+Another app in the same organization, once granted on a bucket, can list, copy, rename and delete files and make links.
+It cannot send or read a file's bytes yet.
+
+## Download links
+
+`link(bucket, id, ttlSecs)` takes `read` on the bucket and answers `{ token, linkId, expiresAt }`, with `ttlSecs` from 1 second to 7 days.
+Anyone with the token downloads the file in a browser, without signing in:
+
+```text
+GET /apps/{app}/public/getByLink?args={"token":"<token>"}
+```
+
+- **A link is a bearer token.** It keeps working after its maker loses access, until it expires, is ended, or the file is deleted.
+  Replacing the file keeps the link, which then serves the new content.
+- **Ending links.** A bucket admin ends every link made in a bucket at once with `revokeLinks`.
+  From release 0.2.0, `links(bucket, id?)` lists a bucket's live links, never their tokens, and `revokeLink(bucket, linkId)` ends one, by a bucket admin or the link's maker.
+- **The node may cache a download for up to 60 seconds,** so an ended link can still open for about a minute.
+- **Links need Downloads from outside.** A link holder is outside the organization, so a link opens only while that switch is on.
+
+## Public files
+
+A bucket serves nothing to the public until three steps are done, each in the audit log:
+
+1. A bucket admin lets the bucket be public with `makePublic(bucket)` (shared buckets only).
+2. A writer asks for one file with `requestPublic(bucket, id)`.
+3. A bucket admin approves exactly the version they reviewed with `approvePublic(bucket, id, revision)`.
+
+Anyone can then read it at `GET /apps/{app}/public/getPublic?args={"bucket":"…","id":"…"}`.
+Writing the file again withdraws its approval, `makePrivate(bucket, id)` withdraws one file, and `makePrivate(bucket)` withdraws them all.
+The console lists pending requests on the store's **Public requests** tab.
+
+## Downloads from outside
+
+The store's owner and members upload, read, list and make links with the switch off.
+Every download by someone outside the organization, through a link, a public file or an API key of a non-member, is served only while **Downloads from outside** is on.
+It is off on every new store.
+The owner or an admin of the organization turns it on or off on the store's **Overview** tab, with a passkey, and the node logs each download it serves.
+
+## Limits
+
+| Limit | Value |
+| --- | --- |
+| One-call upload (`put`) | 16 MiB |
+| Multipart upload | Parts of 16 MiB, up to 1,024 parts (16 GiB) |
+| Open uploads | 16 per account, its API keys included, and 2,048 parts; 256 per bucket |
+| Abandoned uploads | Dropped after 1 hour with no part, or 24 hours after the first part |
+| Name | 512 bytes, no control characters |
+| Metadata | 2 KiB of keys and values |
+| Page (`list`) | 1,000 |
+| Link | At most 7 days |
+| Private bucket, per account (defaults) | 1,000 files and 1 GiB; 10,000 accounts per bucket |
+
+A store needs nodes on merod 1.0.0-rc.42 or later.
+
+## Not there yet
+
+- **Versions.** A delete removes the file, and the node frees its bytes an hour later.
+- **File expiry.** Only abandoned uploads expire.
+- **Deleting a bucket**, and per-person administration of a private bucket.
+- **Bytes between apps.** Another app cannot upload or read a file's bytes.
+
+<Aside type="caution">
+On Calimero Cloud today there is no off-node backup of a store.
+A store's data disk is sealed to the attested node, so a stolen disk or snapshot is unreadable, but losing a cluster together with its key service loses the store's files.
+</Aside>
+
+## Pricing
+
+A store is billed as any app instance: its calls, views and compute, and its files at the files and blobs rate on a shared cluster, or within the flat fee of a dedicated cluster.
+See [Products → Pricing](/products/#pricing).
+
+## Further reading
+
+- [Confidential KV](/products/confidential-kv/): the same access model, for keys and values
+- [Organizations & access](/concepts/organizations/): who reaches a store before its buckets decide
+- [Call it from code](/guide/clients/): mero-js, API keys and passkeys
+- [Security model](/security/)
