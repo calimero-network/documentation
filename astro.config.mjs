@@ -146,6 +146,7 @@ export default defineConfig({
 						{ label: 'Confidential KV', slug: 'products/confidential-kv' },
 						{ label: 'Confidential SQL', slug: 'products/confidential-sql' },
 						{ label: 'Confidential Docs', slug: 'products/confidential-docs' },
+						{ label: 'Private Blob Storage', slug: 'products/private-blob-storage' },
 						{ label: 'Pipelines', slug: 'products/pipelines' },
 						{ label: 'Private Inference', slug: 'products/private-inference' },
 					],
