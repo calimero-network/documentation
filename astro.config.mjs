@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import starlightLlmsTxt from 'starlight-llms-txt';
 
 const DESCRIPTION =
 	'Build, publish and run apps on Calimero: sandboxed WASM replicated across attested Intel TDX nodes, reached through a sealed channel, signed in with passkeys.';
@@ -58,6 +59,27 @@ export default defineConfig({
 	},
 	integrations: [
 		starlight({
+			// /llms.txt, /llms-full.txt and /llms-small.txt: the docs as plain text for LLMs and coding agents.
+			plugins: [
+				starlightLlmsTxt({
+					projectName: 'Calimero',
+					description: DESCRIPTION,
+					details:
+						'These docs cover the current platform: `calimero:app` components built for wasm32-wasip2 against the 1.0 release line and published with `meroctl app publish`. Older Calimero code on the internet (SDK 0.x, merobox, `cargo mero`) does not work with it. Coding agents should also install the Calimero skills: `npx @calimero-network/agent-skills app` (see https://docs.calimero.network/build-with-an-agent/).',
+					// The sidebar's order: start here, then the guide in its steps.
+					promote: [
+						'index*',
+						'getting-started*',
+						'build-with-an-agent*',
+						'guide/example*',
+						'guide/clients*',
+						'guide/publish*',
+						'guide/deploy*',
+						'guide/**',
+					],
+					demote: ['why/**', 'reference*'],
+				}),
+			],
 			components: {
 				SocialIcons: './src/components/SocialIcons.astro',
 				// The home page's hero, in the landing's type.
