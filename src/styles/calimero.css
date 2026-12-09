@@ -1,357 +1,160 @@
-/* ==========================================================================
-   Calimero Docs — the landing page's "Sealed" design on Starlight.
-   Paper and ink with one wax-seal red; hairline rules, square corners,
-   mono uppercase labels, a hard offset shadow on hover. Tokens are the
-   landing's (calimero.network, public/assets/v2.css), mapped onto
-   Starlight's --sl-color-* scale for both themes.
-   Starlight's own :root is the dark theme and [data-theme='light'] the light.
-   ========================================================================== */
+/*
+ * Calimero Network docs theme for Starlight (docs.calimero.network)
+ * Matches calimero.network: Power Grotesk, paper light theme, blue #2B6BE4.
+ *
+ * Save as: src/styles/calimero.css
+ * Register in astro.config.mjs:  starlight({ customCss: ["./src/styles/calimero.css"], ... })
+ * Fonts expected in public/fonts/powerGrotesk/ and public/fonts/jetbrains/
+ * (copy them from the landing repo, see docs-redesign-instructions.md, step 2).
+ * Code blocks are styled in astro.config.mjs (expressiveCode), not here.
+ */
 
+/* ---------- Fonts ---------- */
+@font-face { font-family: "Power Grotesk"; src: url("/fonts/powerGrotesk/PowerGrotesk-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Power Grotesk"; src: url("/fonts/powerGrotesk/PowerGrotesk-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Power Grotesk"; src: url("/fonts/powerGrotesk/PowerGrotesk-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Power Grotesk"; src: url("/fonts/powerGrotesk/PowerGrotesk-Heavy.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains/JetBrainsMono-latin.woff2") format("woff2"); font-weight: 100 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains/JetBrainsMono-latin-ext.woff2") format("woff2"); font-weight: 100 800; font-display: swap; unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+/* ---------- Dark theme ---------- */
 :root {
-	/* landing tokens, dark */
-	--cal-paper: #121211;
-	--cal-paper-2: #191917;
-	--cal-card: #1c1b18;
-	--cal-ink: #f1ede4;
-	--cal-ink-2: #cdc7ba;
-	--cal-muted: #a29d91;
-	--cal-rule: #34322d;
-	--cal-box-line: #5a564e;
-	--cal-seal: #ef6150;
-	--cal-seal-soft: #3a1914;
-	--cal-seal-deep: #c9402f;
-	--cal-ok: #62c792;
-	--cal-ok-soft: #14291d;
-	--cal-warn: #e3ac45;
-	--cal-warn-soft: #2e2310;
-	--cal-inv: #232220;
-	--cal-inv-text: #f1ede4;
-	--cal-inv-muted: #b5afa3;
-	--cal-inv-rule: #3a3833;
-	--cal-inv-accent: #ff9a8f;
-	--cal-hard: #3d3b35;
+  --sl-font: "Power Grotesk", Arial, sans-serif;
+  --sl-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-	/* Starlight, dark */
-	--sl-color-accent-low: var(--cal-seal-soft);
-	--sl-color-accent: var(--cal-seal);
-	--sl-color-accent-high: #ffb4a9;
-	--sl-color-white: var(--cal-ink);
-	--sl-color-gray-1: #e4dfd4;
-	--sl-color-gray-2: var(--cal-ink-2);
-	--sl-color-gray-3: var(--cal-muted);
-	--sl-color-gray-4: #6e6a61;
-	--sl-color-gray-5: var(--cal-rule);
-	--sl-color-gray-6: var(--cal-card);
-	--sl-color-black: var(--cal-paper);
-	--sl-color-bg-nav: var(--cal-paper);
-	--sl-color-bg-sidebar: var(--cal-paper);
-	--sl-color-hairline-light: var(--cal-rule);
-	--sl-color-hairline-shade: var(--cal-rule);
-	--sl-color-bg-inline-code: var(--cal-paper-2);
+  --sl-color-accent-low: #17223A;
+  --sl-color-accent: #2B6BE4;
+  --sl-color-accent-high: #D9E4FA;
 
-	--sl-font: 'Inter Tight', system-ui, sans-serif;
-	--sl-font-mono: 'JetBrains Mono', ui-monospace, monospace;
-	--sl-text-base: 1rem;
-	--sl-line-height: 1.6;
-	--sl-content-width: 46rem;
+  --sl-color-white: #FCFCFC;   /* headings */
+  --sl-color-gray-1: #E2E2E2;
+  --sl-color-gray-2: #B2B2B2;  /* body */
+  --sl-color-gray-3: #8E8E8E;  /* muted */
+  --sl-color-gray-4: #5C5C5C;
+  --sl-color-gray-5: #404040;  /* lines */
+  --sl-color-gray-6: #222222;  /* surface */
+  --sl-color-black: #131215;   /* page */
+
+  --sl-color-hairline: #404040;
+  --sl-color-hairline-light: #2C2C2C;
+  --sl-color-bg-nav: rgba(19, 18, 21, 0.86);
+  --sl-color-bg-sidebar: #131215;
+  --sl-nav-height: 4.25rem;     /* 68px, same as the website header */
+  --sl-content-width: 48rem;
 }
 
-:root[data-theme='light'] {
-	--cal-paper: #f4f1ea;
-	--cal-paper-2: #ece7dc;
-	--cal-card: #fffdf8;
-	--cal-ink: #111111;
-	--cal-ink-2: #3a3935;
-	--cal-muted: #5c5a54;
-	--cal-rule: #d6d0c3;
-	--cal-box-line: #a19c90;
-	--cal-seal: #b8261a;
-	--cal-seal-soft: #f5e1da;
-	--cal-seal-deep: #8f1d14;
-	--cal-ok: #1c6a43;
-	--cal-ok-soft: #dcefe3;
-	--cal-warn: #8a5a00;
-	--cal-warn-soft: #f6ead0;
-	--cal-inv: #111111;
-	--cal-inv-text: #f4f1ea;
-	--cal-inv-muted: #c9c3b6;
-	--cal-inv-rule: #333333;
-	--cal-inv-accent: #ff9a8f;
-	--cal-hard: #111111;
+/* ---------- Light theme (the website's default look) ---------- */
+:root[data-theme="light"] {
+  --sl-color-accent-low: #E1EAFB;
+  --sl-color-accent: #2B6BE4;
+  --sl-color-accent-high: #112B5B;
 
-	--sl-color-accent-low: var(--cal-seal-soft);
-	--sl-color-accent: var(--cal-seal);
-	--sl-color-accent-high: var(--cal-seal-deep);
-	--sl-color-white: var(--cal-ink);
-	--sl-color-gray-1: #232220;
-	--sl-color-gray-2: var(--cal-ink-2);
-	--sl-color-gray-3: var(--cal-muted);
-	--sl-color-gray-4: #8f8a7f;
-	--sl-color-gray-5: var(--cal-rule);
-	--sl-color-gray-6: var(--cal-paper-2);
-	--sl-color-gray-7: var(--cal-card);
-	--sl-color-black: var(--cal-paper);
-	--sl-color-bg-nav: var(--cal-paper);
-	--sl-color-bg-sidebar: var(--cal-paper);
-	--sl-color-hairline-light: var(--cal-rule);
-	--sl-color-hairline-shade: var(--cal-rule);
-	--sl-color-bg-inline-code: var(--cal-paper-2);
+  --sl-color-white: #131215;   /* headings */
+  --sl-color-gray-1: #2A2A26;
+  --sl-color-gray-2: #3D3D38;  /* body */
+  --sl-color-gray-3: #6A6A64;  /* muted */
+  --sl-color-gray-4: #9A9A92;
+  --sl-color-gray-5: #D8D8D0;  /* lines */
+  --sl-color-gray-6: #ECECE6;  /* surface */
+  --sl-color-gray-7: #F3F3EE;
+  --sl-color-black: #F6F6F2;   /* page (paper) */
+
+  --sl-color-hairline: #D8D8D0;
+  --sl-color-hairline-light: #E4E4DC;
+  --sl-color-bg-nav: rgba(246, 246, 242, 0.88);
+  --sl-color-bg-sidebar: #F6F6F2;
 }
 
-body {
-	background: var(--cal-paper);
-	color: var(--cal-ink);
-	-webkit-font-smoothing: antialiased;
+/* ---------- Header ---------- */
+.header { backdrop-filter: blur(10px); border-bottom: 1px solid var(--sl-color-hairline); }
+.site-title img { height: 26px; width: auto; }
+
+/* ---------- Headings ---------- */
+.sl-markdown-content :is(h1, h2, h3),
+.hero h1,
+h1#_top {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+  color: var(--sl-color-white);
+}
+.sl-markdown-content h2 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); margin-top: 2.6rem; }
+.sl-markdown-content h3 { font-size: 1.3rem; font-weight: 700; }
+.hero h1 em, .sl-markdown-content h1 em { font-style: normal; color: var(--sl-color-accent); }
+
+/* ---------- Links ---------- */
+.sl-markdown-content a { color: var(--sl-color-accent); text-underline-offset: 3px; }
+.sl-markdown-content a:hover { color: var(--sl-color-accent-high); }
+:root[data-theme="light"] .sl-markdown-content a { color: #2A69DF; }
+
+/* ---------- Buttons (hero actions and <LinkButton>) ---------- */
+.sl-link-button, .hero .action {
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 13px 20px;
+}
+.sl-link-button.primary, .hero .action.primary {
+  background: #2B6BE4; border-color: #2B6BE4; color: #FFFFFF;
+}
+.sl-link-button.primary:hover, .hero .action.primary:hover { background: #2760CD; border-color: #2760CD; }
+.sl-link-button.secondary, .hero .action.secondary {
+  background: transparent; border: 1px solid var(--sl-color-gray-5); color: var(--sl-color-white);
 }
 
-:focus-visible {
-	outline: 2px solid var(--cal-seal);
-	outline-offset: 2px;
+/* ---------- Sidebar ---------- */
+nav.sidebar .large { font-weight: 700; color: var(--sl-color-white); }
+nav.sidebar a[aria-current="page"] {
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-accent-high);
+  font-weight: 700;
+  border-radius: 6px;
 }
 
-/* ---------------------------------------------------------------- chrome */
-
-.site-title img {
-	height: 1.6rem;
-	width: auto;
+/* ---------- Cards, asides, tables ---------- */
+.card, .sl-link-card {
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 14px;
+  background: var(--sl-color-gray-6);
 }
+:root[data-theme="light"] .card,
+:root[data-theme="light"] .sl-link-card { background: #FFFFFF; }
+.starlight-aside { border-radius: 10px; }
+.starlight-aside--note { border-color: #2B6BE4; background: var(--sl-color-accent-low); }
+.sl-markdown-content table { border-radius: 10px; overflow: hidden; }
+.sl-markdown-content th { background: var(--sl-color-gray-6); font-weight: 700; }
 
-header.header {
-	border-bottom: 1px solid var(--cal-rule);
-	background: var(--cal-paper);
-}
-
-.sidebar-pane {
-	border-inline-end: 1px solid var(--cal-rule);
-}
-
-/* Group headers read like the landing's section numbers. */
-.sidebar-content .group-label .large,
-.sidebar-content summary .large {
-	font: 600 0.72rem/1.4 var(--sl-font-mono);
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	color: var(--cal-seal);
-}
-
-.sidebar-content a {
-	border-radius: 0;
-	color: var(--cal-ink-2);
-}
-
-.sidebar-content a:hover {
-	color: var(--cal-ink);
-}
-
-.sidebar-content a[aria-current='page'],
-.sidebar-content a[aria-current='page']:hover {
-	background: transparent;
-	color: var(--cal-ink);
-	font-weight: 600;
-	box-shadow: inset 2px 0 0 var(--cal-seal);
-}
-
-site-search button,
-starlight-theme-select select {
-	border-radius: 0;
-}
-
-/* ---------------------------------------------------------------- type */
-
-.sl-markdown-content h1,
-.content-panel h1 {
-	font-weight: 800;
-	letter-spacing: -0.04em;
-	line-height: 1.02;
-}
-
-.sl-markdown-content h2 {
-	font-weight: 800;
-	letter-spacing: -0.03em;
-	line-height: 1.1;
-}
-
-.sl-markdown-content h3 {
-	font-weight: 700;
-	letter-spacing: -0.02em;
-}
-
-.sl-markdown-content a {
-	color: var(--cal-ink);
-	text-decoration-color: var(--cal-seal);
-	text-decoration-thickness: 1.5px;
-	text-underline-offset: 3px;
-}
-
-.sl-markdown-content a:hover {
-	color: var(--cal-seal);
-}
-
-.sl-markdown-content strong {
-	color: var(--cal-ink);
-}
-
-/* Inline code: a ruled chip on paper. */
+/* ---------- Inline code (blocks are handled by Expressive Code, step 4) ---------- */
 .sl-markdown-content :not(pre) > code {
-	border: 1px solid var(--cal-rule);
-	border-radius: 0;
-	padding: 0.05em 0.35em;
-	font-size: 0.86em;
+  font-family: var(--sl-font-mono);
+  background: var(--sl-color-gray-6);
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
 }
 
-/* Code blocks: the landing's code card, an ink panel. */
-.expressive-code .frame,
-.expressive-code pre {
-	border-radius: 0 !important;
+/* ---------- Preview only: the home page components' --cal-* tokens, mapped onto this palette ----------
+ * Hero, HomeLinks, the diagrams and the other src/components/*.astro read --cal-* tokens that the
+ * previous stylesheet defined. Mapped here so they render in this theme; ok/warn keep their old values. */
+:root {
+  --cal-paper: var(--sl-color-black);
+  --cal-paper-2: var(--sl-color-gray-6);
+  --cal-card: var(--sl-color-gray-6);
+  --cal-ink: var(--sl-color-white);
+  --cal-ink-2: var(--sl-color-gray-2);
+  --cal-muted: var(--sl-color-gray-3);
+  --cal-rule: var(--sl-color-hairline);
+  --cal-box-line: var(--sl-color-gray-4);
+  --cal-seal: var(--sl-color-accent);
+  --cal-seal-soft: var(--sl-color-accent-low);
+  --cal-hard: var(--sl-color-gray-5);
+  --cal-ok: #62c792;
+  --cal-warn: #e3ac45;
 }
-
-.expressive-code .frame {
-	border: 1px solid var(--cal-ink) !important;
-	box-shadow: none !important;
-}
-
-/* Tables: hairlines, mono uppercase heads. */
-.sl-markdown-content table {
-	border-collapse: collapse;
-	font-size: 0.94rem;
-}
-
-.sl-markdown-content th {
-	font: 600 0.72rem/1.4 var(--sl-font-mono);
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-	color: var(--cal-muted);
-	background: transparent;
-	border-bottom: 1px solid var(--cal-ink);
-}
-
-.sl-markdown-content td,
-.sl-markdown-content th {
-	border-inline: 0;
-	border-top: 0;
-	border-bottom: 1px solid var(--cal-rule);
-}
-
-/* Asides: a rule on the left, no rounded box. */
-.starlight-aside {
-	border-radius: 0;
-	border-inline-start-width: 3px;
-	background: var(--cal-card);
-}
-
-.starlight-aside--note { border-color: var(--cal-ink); }
-.starlight-aside--tip { border-color: var(--cal-ok); }
-.starlight-aside--caution { border-color: var(--cal-warn); }
-.starlight-aside--danger { border-color: var(--cal-seal); }
-
-.starlight-aside__title {
-	font: 600 0.75rem/1.4 var(--sl-font-mono);
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-}
-
-/* Cards: the landing's link cards. */
-.card,
-.sl-link-card {
-	border-radius: 0 !important;
-	border: 1px solid var(--cal-rule) !important;
-	background: var(--cal-card) !important;
-	box-shadow: none !important;
-	transition: box-shadow 0.12s ease, border-color 0.12s ease;
-}
-
-.sl-link-card:hover {
-	border-color: var(--cal-ink) !important;
-	box-shadow: 6px 6px 0 var(--cal-hard) !important;
-}
-
-.sl-link-card .title {
-	font-weight: 700;
-	letter-spacing: -0.01em;
-}
-
-/* Buttons: ink primary, ruled secondary, red on hover. */
-.sl-link-button {
-	border-radius: 0 !important;
-	font-weight: 600;
-}
-
-.sl-link-button[data-variant='primary'] {
-	background: var(--cal-ink);
-	border-color: var(--cal-ink);
-	color: var(--cal-paper);
-}
-
-.sl-link-button[data-variant='primary']:hover {
-	background: var(--cal-seal);
-	border-color: var(--cal-seal);
-	color: var(--cal-paper);
-}
-
-.sl-link-button[data-variant='secondary'] {
-	border: 1px solid var(--cal-ink);
-	color: var(--cal-ink);
-}
-
-.sl-link-button[data-variant='secondary']:hover {
-	background: var(--cal-ink);
-	color: var(--cal-paper);
-}
-
-/* Steps: numbers in seal red, mono. */
-.sl-steps > li::before {
-	border-radius: 0 !important;
-	font-family: var(--sl-font-mono);
-	background: var(--cal-card) !important;
-	border: 1px solid var(--cal-ink) !important;
-	color: var(--cal-ink) !important;
-}
-
-.sl-steps > li::after {
-	background: var(--cal-rule) !important;
-}
-
-/* Badges. */
-.sl-badge {
-	border-radius: 0;
-	font-family: var(--sl-font-mono);
-	text-transform: uppercase;
-	letter-spacing: 0.06em;
-}
-
-/* Pagination links. */
-.pagination-links a {
-	border-radius: 0;
-	border-color: var(--cal-rule);
-	box-shadow: none;
-}
-
-.pagination-links a:hover {
-	border-color: var(--cal-ink);
-	box-shadow: 6px 6px 0 var(--cal-hard);
-}
-
-/* The landing's eyebrow, for pages that want one. */
-.cal-eyebrow {
-	display: inline-flex;
-	align-items: center;
-	gap: 10px;
-	font: 600 0.78rem/1 var(--sl-font-mono);
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	color: var(--cal-seal);
-}
-
-.cal-eyebrow::before {
-	content: '';
-	width: 22px;
-	height: 2px;
-	background: var(--cal-seal);
-}
-
-@media (prefers-reduced-motion: reduce) {
-	* {
-		transition: none !important;
-		animation: none !important;
-	}
+:root[data-theme="light"] {
+  --cal-paper-2: var(--sl-color-gray-7);
+  --cal-card: #FFFFFF;
+  --cal-hard: var(--sl-color-white);
+  --cal-ok: #1c6a43;
+  --cal-warn: #8a5a00;
 }
