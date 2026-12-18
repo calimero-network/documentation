@@ -1,11 +1,11 @@
 ---
-title: Private Blob Storage
+title: Confidential Blob Store
 description: File storage the operator cannot read - buckets, grants, uploads, download links, public files, the downloads-from-outside switch, and its limits.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 
-Private Blob Storage holds files that only the principals a bucket grants can read: people, API keys and apps in the same organization.
+Confidential Blob Store holds files that only the principals a bucket grants can read: people, API keys and apps in the same organization.
 Use it for documents, exports, media and backups your team or your backend reads, or for files each person keeps to themselves.
 It works like an object store: buckets hold files, a file is uploaded in parts and read as a stream, and a signed link lets someone download one file for a while.
 It is the package `com.calimero.confidential-blob`.
@@ -37,7 +37,7 @@ The store cannot tell such a call from the person's own.
 | **Store admins** | The owner, plus accounts the owner adds. They hold every right on every bucket without grants, and create buckets. |
 | **Link** | A signed token that downloads one file until it expires, at most 7 days, without signing in. |
 
-The access rules are [Confidential KV's](/products/confidential-kv/#core-concepts): an API key acts only through grants to its own `key:<id>`, and only people change access.
+The access rules are [Confidential KV Store's](/products/confidential-kv/#core-concepts): an API key acts only through grants to its own `key:<id>`, and only people change access.
 
 ### Bucket types
 
@@ -160,7 +160,7 @@ See [Products → Pricing](/products/#pricing).
 
 ## Further reading
 
-- [Confidential KV](/products/confidential-kv/): the same access model, for keys and values
+- [Confidential KV Store](/products/confidential-kv/): the same access model, for keys and values
 - [Organizations & access](/concepts/organizations/): who reaches a store before its buckets decide
 - [Call it from code](/guide/clients/): mero-js, API keys and passkeys
 - [Security model](/security/)

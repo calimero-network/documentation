@@ -1,19 +1,19 @@
 ---
-title: Private Inference
-description: Chat completions from private models with one approved outbound host — who may ask, monthly token limits, usage, the OpenAI-shaped request, limits and per-model prices.
+title: Confidential Inference
+description: Chat completions from the inference provider you choose, through one approved outbound host — who may ask, monthly token limits, usage, the OpenAI-shaped request, limits and per-model prices.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 
-Private Inference is an endpoint that asks a private inference service for chat completions, in the shape of
+Confidential Inference is an endpoint that asks an inference service for chat completions, in the shape of
 OpenAI's chat API. It is the one place your data leaves the cluster: an agent keeps its memory in
-[Confidential KV](/products/confidential-kv/) and asks this endpoint for completions, so a unit of apps has a single
+[Confidential KV Store](/products/confidential-kv/) and asks this endpoint for completions, so a unit of apps has a single
 edge where prompts go out, approved by its owner. It is the package `com.calimero.private-inference`.
 
 ## Why it's confidential
 
 - **One destination, declared and approved.** Only this app's signed manifest declares an outbound host: NEAR AI's
-  private inference at `https://cloud-api.near.ai/v1/chat/completions`. Its owner approves it on the consent page, and
+  inference API at `https://cloud-api.near.ai/v1/chat/completions`. Its owner approves it on the consent page, and
   the instance's outbound log lists each request's host, path and status, never its contents.
 - **The provider key never reaches you or the package.** It is Calimero's: the node attaches it to requests for that
   host only, and redacts it from any answer. The endpoint's owner never sees or sets it.
@@ -121,7 +121,7 @@ The endpoint's own calls, views and state are billed as any app instance: see [P
 
 ## Further reading
 
-- [Confidential KV](/products/confidential-kv/): where an agent keeps its memory
+- [Confidential KV Store](/products/confidential-kv/): where an agent keeps its memory
 - [Call it from code](/guide/clients/)
 - [Consent page](https://calimero-network.github.io/core/protocol/consent-page/): approving outbound hosts
 - [Security model](/security/)
