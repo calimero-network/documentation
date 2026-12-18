@@ -46,6 +46,7 @@
 	}
 	.org {
 		border: 1px solid var(--cal-ink);
+		border-radius: var(--cal-radius);
 		background: var(--cal-card);
 	}
 	.head {
@@ -73,7 +74,7 @@
 	}
 	.k {
 		font: 600 0.7rem/1.4 var(--sl-font-mono);
-		letter-spacing: 0.1em;
+		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		color: var(--cal-seal);
 	}
@@ -92,7 +93,7 @@
 		color: var(--cal-ink);
 	}
 	em {
-		font: normal 500 0.72rem/1 var(--sl-font-mono);
+		font: normal 500 0.75rem/1 var(--sl-font-mono);
 		color: var(--cal-muted);
 		margin-left: 6px;
 	}
@@ -104,6 +105,7 @@
 		gap: 2px;
 		padding: 8px 10px;
 		border: 1px solid var(--cal-rule);
+		border-radius: var(--cal-radius);
 		background: var(--cal-paper);
 	}
 	.apps code {

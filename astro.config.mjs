@@ -4,7 +4,7 @@ import starlight from '@astrojs/starlight';
 import starlightLlmsTxt from 'starlight-llms-txt';
 
 const DESCRIPTION =
-	'Build, publish and run apps on Calimero: sandboxed WASM replicated across attested Intel TDX nodes, reached through a sealed channel, signed in with passkeys.';
+	'Calimero is the confidential compute platform. Build, publish and run apps on it: sandboxed WASM replicated across attested Intel TDX nodes, reached through a sealed channel, signed in with passkeys.';
 
 export default defineConfig({
 	site: 'https://docs.calimero.network',
@@ -82,6 +82,9 @@ export default defineConfig({
 			],
 			components: {
 				SocialIcons: './src/components/SocialIcons.astro',
+				// Light by default, never the system theme; the select offers Light and Dark (brand book v1.5).
+				ThemeProvider: './src/components/ThemeProvider.astro',
+				ThemeSelect: './src/components/ThemeSelect.astro',
 				// The home page's hero, in the landing's type.
 				Hero: './src/components/Hero.astro',
 			},
@@ -105,16 +108,10 @@ export default defineConfig({
 			],
 			customCss: ['./src/styles/calimero.css'],
 			head: [
-				// The landing's faces: Inter Tight and JetBrains Mono.
-				{ tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
-				{ tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' } },
-				{
-					tag: 'link',
-					attrs: {
-						rel: 'stylesheet',
-						href: 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap',
-					},
-				},
+				// The brand's faces, self-hosted (src/styles/calimero.css); the two used above the fold load first.
+				{ tag: 'link', attrs: { rel: 'preload', href: '/fonts/InterTight-latin.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
+				{ tag: 'link', attrs: { rel: 'preload', href: '/fonts/powerGrotesk/PowerGrotesk-Heavy.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
+				{ tag: 'meta', attrs: { name: 'theme-color', content: '#F6F6F2' } },
 				{ tag: 'meta', attrs: { property: 'og:type', content: 'website' } },
 				{ tag: 'meta', attrs: { property: 'og:site_name', content: 'Calimero Docs' } },
 				{ tag: 'meta', attrs: { property: 'og:title', content: 'Calimero Docs' } },
@@ -133,7 +130,7 @@ export default defineConfig({
 			expressiveCode: {
 				themes: ['github-dark', 'github-light'],
 				styleOverrides: {
-					borderRadius: '0',
+					borderRadius: '8px',
 					codeFontFamily: "'JetBrains Mono', ui-monospace, monospace",
 					uiFontFamily: "'Inter Tight', system-ui, sans-serif",
 				},
@@ -165,12 +162,13 @@ export default defineConfig({
 					label: 'Products',
 					items: [
 						{ label: 'Overview', slug: 'products' },
-						{ label: 'Confidential KV', slug: 'products/confidential-kv' },
+						// Compute, then Inference, then the stores (brand book v1.5). Slugs stay as they were so links keep working.
+						{ label: 'Confidential Pipelines', slug: 'products/pipelines' },
+						{ label: 'Confidential Inference', slug: 'products/private-inference' },
 						{ label: 'Confidential SQL', slug: 'products/confidential-sql' },
+						{ label: 'Confidential KV Store', slug: 'products/confidential-kv' },
 						{ label: 'Confidential Docs', slug: 'products/confidential-docs' },
-						{ label: 'Private Blob Storage', slug: 'products/private-blob-storage' },
-						{ label: 'Pipelines', slug: 'products/pipelines' },
-						{ label: 'Private Inference', slug: 'products/private-inference' },
+						{ label: 'Confidential Blob Store', slug: 'products/private-blob-storage' },
 					],
 				},
 				{

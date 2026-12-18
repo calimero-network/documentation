@@ -1,0 +1,37 @@
+---
+/**
+ * Light by default (brand book v1.5, "For the web"): unlike Starlight's own provider, this one never follows the
+ * system theme. Dark applies only when the reader picked it in the theme select (ThemeSelect.astro), which stores it
+ * under Starlight's key, `starlight-theme`.
+ */
+import { Icon } from '@astrojs/starlight/components';
+---
+
+{/* Inlined to avoid a flash of the wrong theme. */}
+<script is:inline>
+	window.StarlightThemeProvider = (() => {
+		let stored = null;
+		try {
+			stored = localStorage.getItem('starlight-theme');
+		} catch {}
+		const theme = stored === 'dark' ? 'dark' : 'light';
+		document.documentElement.dataset.theme = theme;
+		return {
+			updatePickers(next = theme) {
+				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = next;
+					const tmpl = document.querySelector('#theme-icons');
+					const newIcon = tmpl && tmpl.content.querySelector('.' + next);
+					const oldIcon = picker.querySelector('svg.label-icon');
+					if (newIcon && oldIcon) oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+				});
+			},
+		};
+	})();
+</script>
+
+<template id="theme-icons">
+	<Icon name="sun" class="light" />
+	<Icon name="moon" class="dark" />
+</template>

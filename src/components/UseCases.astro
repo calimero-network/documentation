@@ -66,17 +66,17 @@ const cases = [
 		gap: 8px;
 		padding: 16px;
 		border: 1px solid var(--cal-rule);
+		border-radius: var(--cal-radius);
 		background: var(--cal-card);
 		min-width: 0;
-		transition: box-shadow 0.15s, border-color 0.15s;
+		transition: border-color 0.15s;
 	}
 	.case:hover {
-		border-color: var(--cal-ink);
-		box-shadow: 4px 4px 0 var(--cal-hard);
+		border-color: var(--cal-seal);
 	}
 	.k {
-		font: 600 0.68rem/1.4 var(--sl-font-mono);
-		letter-spacing: 0.1em;
+		font: 600 0.75rem/1.4 var(--sl-font-mono);
+		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		color: var(--cal-seal);
 	}
@@ -100,7 +100,8 @@ const cases = [
 	.shape span {
 		padding: 3px 7px;
 		border: 1px solid var(--cal-box-line);
-		font: 500 0.68rem/1.3 var(--sl-font-mono);
+		border-radius: var(--cal-radius);
+		font: 500 0.75rem/1.3 var(--sl-font-mono);
 		color: var(--cal-ink-2);
 	}
 	.fit {
