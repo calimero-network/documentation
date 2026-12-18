@@ -5,8 +5,9 @@ description: A key-value store that only the people, apps and API keys a bucket 
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 
-Confidential KV Store is a key-value store that only the principals a bucket grants can read: API keys, apps in the same
-organization, and people. Use it for configuration, feature flags, secrets your backend needs, an app's own records,
+**Confidential KV Store: buckets that only the principals they grant can read, with a change feed and an audit log.**
+It runs on attested Intel TDX nodes with its values sealed at rest, and only the people, API keys and apps in the same
+organization that a bucket grants can read it. Use it for configuration, feature flags, secrets your backend needs, an app's own records,
 or each user's private settings. It is the package `com.calimero.confidential-kv`.
 
 ## Why it's confidential

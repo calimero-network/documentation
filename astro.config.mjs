@@ -163,6 +163,8 @@ export default defineConfig({
 					items: [
 						{ label: 'Overview', slug: 'products' },
 						// Compute, then Inference, then the stores (brand book v1.5). Slugs stay as they were so links keep working.
+						{ label: 'Confidential Microservices', slug: 'products/confidential-microservices' },
+						{ label: 'Confidential Functions', slug: 'products/confidential-functions' },
 						{ label: 'Confidential Pipelines', slug: 'products/pipelines' },
 						{ label: 'Confidential Inference', slug: 'products/private-inference' },
 						{ label: 'Confidential SQL', slug: 'products/confidential-sql' },

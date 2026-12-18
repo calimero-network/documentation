@@ -1,0 +1,40 @@
+---
+title: Confidential Functions
+description: App methods in Rust, timers, outbound actions and compute runs over sealed files, all on attested nodes — what that guarantees and where each is documented.
+---
+
+**Confidential Functions: app methods in Rust, timers, outbound actions, and compute runs over sealed files.** Each runs
+inside the node's sandbox on attested Intel TDX nodes, with the caller checked before it runs. There are no queues, cron
+servers or workers to operate.
+
+| Function | What runs it |
+| --- | --- |
+| **Calls** (`&mut self` methods) | A client, an API key or another app; applied in one order on the instance's leader, with a receipt |
+| **Views** (`&self` methods) | A client reading state without changing it; a live view is pushed again when what it read changes |
+| **Timers** (`#[app::every("1m")]`) | The node, once per period, on the leader |
+| **Outbound actions** | A call sending HTTPS to a host the signed manifest declares and its owner approved, with secrets the node fills in |
+| **Compute runs** | Job nodes, over sealed files, for work too large for a call, such as a [pipeline](/products/pipelines/) step |
+
+## Why it's confidential
+
+- **The caller is checked first.** `env::caller()` is an account, an API key, another app or the node itself, and the
+  node keeps non-members out before your code runs.
+- **Nothing leaves without approval.** An outbound request to a host nobody approved is refused with `NotApproved`;
+  the owner sees each outbound request's host, path and status.
+- **Secrets stay out of your code.** The node fills secrets into approved outbound requests and redacts them from the
+  answer.
+- **Files stay sealed.** An uploaded file's bytes are readable only inside a compute run, never by a call or a view.
+
+Inbound calls from third-party services, such as webhooks, are coming next.
+
+## Use it
+
+- [The example, line by line](/guide/example/): calls, views, events and errors in a real app
+- [What an app sees](/concepts/app-model/#cross-app-calls-and-timers): cross-app calls, timers and outbound HTTPS
+- [Live views & events](/guide/live-views/): views that update themselves
+- [Confidential Pipelines](/products/pipelines/): compute runs chained over sealed files
+
+## Further reading
+
+- [Confidential Microservices](/products/confidential-microservices/): the services these functions belong to
+- [Safe for AI-written code](/why/ai-sandbox/): what the sandbox refuses

@@ -5,7 +5,8 @@ description: File storage the operator cannot read - buckets, grants, uploads, d
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 
-Confidential Blob Store holds files that only the principals a bucket grants can read: people, API keys and apps in the same organization.
+**Confidential Blob Store: sealed files, with time-limited download links.**
+It holds files on attested Intel TDX nodes that only the principals a bucket grants can read: people, API keys and apps in the same organization.
 Use it for documents, exports, media and backups your team or your backend reads, or for files each person keeps to themselves.
 It works like an object store: buckets hold files, a file is uploaded in parts and read as a stream, and a signed link lets someone download one file for a while.
 It is the package `com.calimero.confidential-blob`.

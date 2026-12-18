@@ -5,10 +5,13 @@ description: Calimero's Confidential products — Microservices, Functions, Pipe
 
 import { Aside } from '@astrojs/starlight/components';
 
-Calimero's Confidential products are the compute and the stores your apps are built from, each running as sandboxed
-WASM on attested Intel TDX nodes with its state sealed, so that nobody operating the cluster can read it. They come
-in this order: compute (Microservices, Functions, Pipelines), then Inference, then the stores (SQL, KV Store, Docs,
-Blob Store).
+## Confidential products, one deploy.
+
+Calimero's Confidential products are the compute and the stores your apps are built from. Each runs as sandboxed WASM
+on attested Intel TDX nodes with its state sealed, so that nobody operating the cluster, Calimero included, can read
+it, and every client checks the node's attestation before it sends anything. They come in this order: compute
+(Microservices, Functions, Pipelines), then Inference from the inference provider you choose, then the stores (SQL,
+KV Store, Docs, Blob Store).
 
 Confidential Microservices and Confidential Functions are how your own code runs: each service is an app you write
 and sign, and its methods, timers and outbound actions are its functions. The others are ready-made app packages
@@ -19,12 +22,12 @@ Your own apps can also use a product, and get one created with each of their ins
 
 | Product | What it's for | How you reach it |
 | --- | --- | --- |
-| [Confidential Microservices](/concepts/app-model/) | Each service a signed app with its own replicated log and sealed state | Your own package: [the guide](/guide/example/) builds, publishes and deploys one |
-| [Confidential Functions](/concepts/app-model/#cross-app-calls-and-timers) | App methods in Rust, timers, outbound actions, and compute runs over sealed files | Calls and views from any Calimero client, timers the node fires, `meroctl call` |
+| [Confidential Microservices](/products/confidential-microservices/) | Each service a signed app with its own replicated log and sealed state, isolated by default | Your own package: [the guide](/guide/example/) builds, publishes and deploys one |
+| [Confidential Functions](/products/confidential-functions/) | App methods in Rust, timers, outbound actions, and compute runs over sealed files | Calls and views from any Calimero client, timers the node fires, `meroctl call` |
 | [Confidential Pipelines](/products/pipelines/) | Prebuilt compute modules (PDF extraction, PII redaction, ONNX scoring, table split and merge, reports) to chain over sealed files | A pipeline in your package, run from the console's **Pipelines** page or `meroctl` |
-| [Confidential Inference](/products/private-inference/) | Chat completions from the inference provider you choose, through one approved outbound host, with per-caller token limits | Console (**Inference**), mero-js or any Calimero client, another Calimero app |
-| [Confidential SQL](/products/confidential-sql/) | SQL over tables where each caller reads through its own policy: columns hidden or hashed, rows filtered, aggregates only | Console (**SQL**), mero-js or any Calimero client, `meroctl call` |
-| [Confidential KV Store](/products/confidential-kv/) | Keys and values only the people, apps and API keys a bucket grants can read | Console (**KV stores**), the `@calimero-network/confidential-kv` client, another Calimero app, `meroctl call` |
+| [Confidential Inference](/products/private-inference/) | Models from the inference provider you choose, through the one edge where data leaves, approved by the owner, with per-caller token limits | Console (**Inference**), mero-js or any Calimero client, another Calimero app |
+| [Confidential SQL](/products/confidential-sql/) | Standard SQL over sealed data, with the owner's policy on every answer: columns hidden or hashed, rows filtered, aggregates only | Console (**SQL**), mero-js or any Calimero client, `meroctl call` |
+| [Confidential KV Store](/products/confidential-kv/) | Buckets that only the principals they grant can read, with a change feed and an audit log | Console (**KV stores**), the `@calimero-network/confidential-kv` client, another Calimero app, `meroctl call` |
 | [Confidential Docs](/products/confidential-docs/) | A document store with MongoDB's query and update language, behind per-field policies | Console (**Document stores**), mero-js or any Calimero client |
 | [Confidential Blob Store](/products/private-blob-storage/) | Files only the people, apps and API keys a bucket grants can read, with expiring download links | Console (**Blob stores**), mero-js or any Calimero client |
 

@@ -1,0 +1,36 @@
+---
+title: Confidential Microservices
+description: Each service a signed app with its own replicated log and sealed state, isolated by default — what that guarantees and how you build, publish and deploy one.
+---
+
+**Confidential Microservices: each service a signed app with its own replicated log and sealed state, isolated by
+default.** You write a service's state and methods in Rust; the cluster runs it as a sandboxed WebAssembly component on
+attested Intel TDX nodes, and each organization that uses it gets its own instance. There is no server, database or
+image per service to run.
+
+## Why it's confidential
+
+- **Clients check the node first.** Every client verifies a node's attestation against the signed release before it
+  sends anything, then talks to it over a sealed channel. See [Verify a cluster](/security/verify/).
+- **State is sealed and replicated.** Each instance has its own state and its own Raft log on three attested nodes by
+  default; a node gets its storage key only after its attestation matches the signed release.
+- **Isolated by default.** A service reaches only its own state. It calls another app of the same organization only
+  where that app's ABI allows it, and sends HTTPS only to hosts its signed manifest declares and its owner approved.
+- **Nobody puts new code in front of the data without consent.** An upgrade is a new signed release, approved by
+  whoever the cluster's rules name (the instance's owner, with a passkey, or the operator).
+
+## Use it
+
+A package can hold one service or several (`services = [...]` in the workspace metadata), each packed as
+`services/<name>.wasm`. The guide takes one from first file to a running instance:
+
+1. [The example, line by line](/guide/example/): state, methods, events and tests.
+2. [Call it from code](/guide/clients/): typed clients for TypeScript, Python, Swift and Kotlin, and `meroctl`.
+3. [Package & publish](/guide/publish/): one signed package, several services if you need them.
+4. [Deploy & install](/guide/deploy/): an instance per organization on Calimero Cloud.
+
+## Further reading
+
+- [What an app sees](/concepts/app-model/): callers, organizations, events, cross-app calls, outbound HTTPS and limits
+- [The monolith hybrid](/why/monolith-hybrid/): write it like a monolith, run it like microservices
+- [Confidential Functions](/products/confidential-functions/): the methods, timers and outbound actions a service runs

@@ -5,6 +5,9 @@ description: Calimero's prebuilt compute modules — PDF extraction, PII redacti
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 
+**Confidential Pipelines: chain sealed compute. Extract PDFs, split tables, redact PII, score models, render reports.**
+Every step runs as a compute run on attested Intel TDX nodes, over files that stay sealed.
+
 A **pipeline** is a YAML file shipped in your app's signed package that names compute steps and how they connect: one
 run per document, then one that joins the results. The node runs it as compute runs on job nodes, over sealed files
 your members upload, and hands back only the outputs the pipeline names. For Confidential Pipelines, Calimero publishes

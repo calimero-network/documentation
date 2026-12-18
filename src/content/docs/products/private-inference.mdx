@@ -1,12 +1,13 @@
 ---
 title: Confidential Inference
-description: Chat completions from the inference provider you choose, through one approved outbound host — who may ask, monthly token limits, usage, the OpenAI-shaped request, limits and per-model prices.
+description: Chat completions from the inference provider you choose, through one approved outbound host — who may ask, monthly token limits, usage, the chat-completions request, limits and per-model prices.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 
-Confidential Inference is an endpoint that asks an inference service for chat completions, in the shape of
-OpenAI's chat API. It is the one place your data leaves the cluster: an agent keeps its memory in
+**Confidential Inference: models from the inference provider you choose, through the one edge where data leaves,
+approved by the owner.** It is an endpoint that answers chat-completion requests from your apps, people and API keys. It
+is the one place your data leaves the cluster: an agent keeps its memory in
 [Confidential KV Store](/products/confidential-kv/) and asks this endpoint for completions, so a unit of apps has a single
 edge where prompts go out, approved by its owner. It is the package `com.calimero.private-inference`.
 
