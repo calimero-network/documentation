@@ -395,3 +395,24 @@ site-search button {
 :root {
 	--sl-menu-button-size: 2.75rem;
 }
+
+/* The mobile menu button matches the header's theme button: a bordered square on the nav colour, in both themes.
+   Starlight's own is a filled circle that turns bright white in dark mode. */
+starlight-menu-button button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	top: calc((var(--sl-nav-height) - 2.5rem) / 2);
+	padding: 0.55rem;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.5rem;
+	background-color: var(--sl-color-bg-nav);
+	color: var(--sl-color-white);
+	box-shadow: none;
+}
+starlight-menu-button[aria-expanded='true'] button {
+	background-color: var(--sl-color-gray-6);
+	box-shadow: none;
+}
