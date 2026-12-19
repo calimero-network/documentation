@@ -82,6 +82,7 @@ export default defineConfig({
 			],
 			components: {
 				SocialIcons: './src/components/SocialIcons.astro',
+				Header: './src/components/Header.astro',
 				// Light by default, never the system theme; the select offers Light and Dark (brand book v1.5).
 				ThemeProvider: './src/components/ThemeProvider.astro',
 				ThemeSelect: './src/components/ThemeSelect.astro',
