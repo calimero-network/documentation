@@ -1,6 +1,6 @@
 ---
 const DESCRIPTION =
-	'Build, publish and run apps on Calimero: sandboxed WASM replicated across attested Intel TDX nodes, reached through a sealed channel, signed in with passkeys.';
+	'Calimero is the confidential compute platform. Build, publish and run apps on it: sandboxed WASM replicated across attested Intel TDX nodes, reached through a sealed channel, signed in with passkeys.';
 ---
 
 <!doctype html>
@@ -19,33 +19,41 @@ const DESCRIPTION =
 		<meta property="og:image" content="https://docs.calimero.network/og-image.png" />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:site" content="@CalimeroNetwork" />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&family=JetBrains+Mono:wght@500;600&display=swap"
-		/>
+		<meta name="theme-color" content="#F6F6F2" />
+		<link rel="preload" href="/fonts/powerGrotesk/PowerGrotesk-Heavy.woff2" as="font" type="font/woff2" crossorigin />
+		<script is:inline>
+			// Light by default; dark only when the reader chose it in the docs' theme select (brand book v1.5).
+			try {
+				if (localStorage.getItem('starlight-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+			} catch {}
+		</script>
 		<style>
-			/* The landing's "Sealed" tokens: paper and ink with one seal red. */
+			@font-face { font-family: 'Power Grotesk'; src: url('/fonts/powerGrotesk/PowerGrotesk-Heavy.woff2') format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
+			@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/InterTight-latin.woff2') format('woff2'); }
+			@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('/fonts/JetBrainsMono-latin.woff2') format('woff2'); }
+			/* Brand book v1.5 tokens (calimero.network's brand.css): light by default, dark when chosen. */
 			:root {
-				--paper: #f4f1ea;
-				--card: #fffdf8;
-				--ink: #111111;
-				--ink-2: #3a3935;
-				--rule: #d6d0c3;
-				--seal: #b8261a;
+				--bg: #f6f6f2;
+				--ink: #131215;
+				--body: #3d3d38;
+				--line: #d8d8d0;
+				--card: #ffffff;
+				--blue: #2b6be4;
+				--blue-hover: #2462d4;
+				--blue-text: #2462d4;
+				--blue-head: #2b6be4;
 				color-scheme: light;
 			}
-			@media (prefers-color-scheme: dark) {
-				:root {
-					--paper: #121211;
-					--card: #1c1b18;
-					--ink: #f1ede4;
-					--ink-2: #cdc7ba;
-					--rule: #34322d;
-					--seal: #ef6150;
-					color-scheme: dark;
-				}
+			:root[data-theme='dark'] {
+				--bg: #131215;
+				--ink: #fcfcfc;
+				--body: #b2b2b2;
+				--line: #3a393e;
+				--card: #242328;
+				--blue-hover: #2760cd;
+				--blue-text: #4d9bff;
+				--blue-head: #4d9bff;
+				color-scheme: dark;
 			}
 			*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 			html { height: 100%; }
@@ -56,50 +64,55 @@ const DESCRIPTION =
 				justify-content: center;
 				gap: 1.25rem;
 				padding: 2rem max(16px, 8vw);
-				background: var(--paper);
-				color: var(--ink);
-				font-family: 'Inter Tight', system-ui, sans-serif;
+				background: var(--bg);
+				color: var(--body);
+				font-family: 'Inter Tight', system-ui, Arial, sans-serif;
 			}
+			main { display: flex; flex-direction: column; gap: 1.25rem; }
 			.k {
-				display: inline-flex;
-				align-items: center;
-				gap: 10px;
-				font: 600 0.8rem/1 'JetBrains Mono', ui-monospace, monospace;
-				letter-spacing: 0.1em;
+				font: 500 13px/1.2 'JetBrains Mono', ui-monospace, monospace;
+				letter-spacing: 0.06em;
 				text-transform: uppercase;
-				color: var(--seal);
+				color: var(--blue-text);
 			}
-			.k::before { content: ''; width: 22px; height: 2px; background: var(--seal); }
 			h1 {
-				font-weight: 800;
-				font-size: clamp(2.5rem, 7vw, 4.5rem);
-				line-height: 0.98;
-				letter-spacing: -0.045em;
+				font-family: 'Power Grotesk', 'Inter Tight', Arial, sans-serif;
+				font-weight: 900;
+				font-size: clamp(2.5rem, 7vw, 4rem);
+				line-height: 1.02;
+				letter-spacing: -0.02em;
+				color: var(--ink);
 			}
-			h1 em { display: block; font-style: normal; color: var(--seal); }
-			p { color: var(--ink-2); font-size: 1.1rem; max-width: 40ch; }
+			h1 em { font-style: normal; color: var(--blue-head); }
+			p { font-size: 1.0625rem; line-height: 1.5; max-width: 52ch; }
 			.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 0.5rem; }
 			a.btn {
 				display: inline-flex;
 				align-items: center;
-				padding: 13px 20px;
-				font: 600 15px/1 'Inter Tight', system-ui, sans-serif;
+				min-height: 44px;
+				padding: 0 20px;
+				border-radius: 999px;
+				font: 600 15px/1 'Inter Tight', system-ui, Arial, sans-serif;
 				text-decoration: none;
-				border: 1px solid var(--ink);
+				border: 1px solid var(--line);
+				background: var(--card);
 				color: var(--ink);
 			}
-			a.btn.ink { background: var(--ink); color: var(--paper); }
-			a.btn.ink:hover { background: var(--seal); border-color: var(--seal); }
-			a.btn.line:hover { background: var(--ink); color: var(--paper); }
+			a.btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+			a.btn.primary:hover { background: var(--blue-hover); border-color: var(--blue-hover); }
+			a.btn.line:hover { border-color: var(--ink); }
+			a:focus-visible { outline: 2px solid var(--blue-text); outline-offset: 2px; }
 		</style>
 	</head>
 	<body>
-		<span class="k">404</span>
-		<h1>Page not found.<em>It may have moved.</em></h1>
-		<p>The docs were reorganized around building, deploying and connecting. Start from the home page or the quickstart.</p>
-		<div class="actions">
-			<a href="/" class="btn ink">Docs home</a>
-			<a href="/getting-started/" class="btn line">Quickstart</a>
-		</div>
+		<main>
+			<span class="k">404</span>
+			<h1>Page not found. <em>It may have moved.</em></h1>
+			<p>The docs were reorganized around building, deploying and connecting. Start from the home page or the quickstart.</p>
+			<div class="actions">
+				<a href="/" class="btn primary">Docs home</a>
+				<a href="/getting-started/" class="btn line">Quickstart</a>
+			</div>
+		</main>
 	</body>
 </html>

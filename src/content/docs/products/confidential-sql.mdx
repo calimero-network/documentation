@@ -5,7 +5,8 @@ description: SQL over tables where each person, app and API key reads only what 
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 
-Confidential SQL is one dataset of SQL tables in which every caller reads through its own policy: a column shown,
+**Confidential SQL: standard SQL over sealed data, with the policy the data's owner set on every answer.** It is one
+dataset of SQL tables on attested Intel TDX nodes, in which every caller reads through its own policy: a column shown,
 hashed or hidden, rows filtered, or aggregates only. It is for teams that let analysts, partners or services query
 sensitive data without handing them the raw rows. It is the package `com.calimero.confidential-sql`, and runs
 SQLite 3.54 compiled into the app.

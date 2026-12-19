@@ -1,7 +1,7 @@
 ---
 /**
  * The home page's opening, sized to fit one screen with the link index below it (index.mdx):
- * the eyebrow and the two-line headline with a red second line across the top, then a short lede and
+ * the label and the headline (one blue phrase at its end, brand book v1.5) across the top, then a short lede and
  * the buttons on the left and the two lines that start a development cluster on the right.
  */
 import { Code } from '@astrojs/starlight/components';
@@ -14,18 +14,17 @@ meroctl local up`;
 	<div class="head">
 		<span class="cal-eyebrow">Calimero docs</span>
 		<h1>
-			Ship the app.
-			<em>Skip the infrastructure.</em>
+			Confidential computing, <em>without the hard part.</em>
 		</h1>
 	</div>
 	<div class="pitch">
 		<p class="lede">
-			A confidential cloud for collaborative apps. Write your app's state and methods in Rust; it runs as a WebAssembly
-			component on attested Intel TDX nodes, replicated by its own log. Clients verify each node before they send it
-			anything, and nobody operating the nodes, Calimero included, can read the data.
+			Calimero is the confidential compute platform for companies and developers that handle sensitive data. Write
+			your app's state and methods in Rust; it runs as a WebAssembly component on attested Intel TDX nodes, replicated by its own log. Clients verify each node before they
+			send it anything, and nobody operating the nodes, Calimero included, can read the data.
 		</p>
 		<div class="ctas">
-			<a class="btn ink" href="/getting-started/">Quickstart</a>
+			<a class="btn primary" href="/getting-started/">Quickstart</a>
 			<a class="btn line" href="/guide/example/">The guide</a>
 			<a class="btn line" href="/build-with-an-agent/">Build with an AI agent</a>
 		</div>
@@ -68,23 +67,27 @@ meroctl local up`;
 		}
 	}
 	h1 {
-		font-weight: 800;
-		font-size: clamp(2.25rem, 4.6vw, 3.5rem);
-		line-height: 0.98;
-		letter-spacing: -0.045em;
-		margin: 0.85rem 0 1rem;
+		font-family: var(--cal-headline);
+		font-weight: 900;
+		font-size: clamp(2.5rem, 5vw, 4rem);
+		line-height: 1.02;
+		letter-spacing: -0.02em;
+		margin: 0.85rem 0 1.25rem;
+		max-width: 20ch;
 		color: var(--cal-ink);
 	}
 	h1 em {
-		display: block;
 		font-style: normal;
+		color: var(--cal-blue);
+	}
+	:global([data-theme='dark']) h1 em {
 		color: var(--cal-seal);
 	}
 	.lede {
-		font-size: 1.05rem;
+		font-size: 1.0625rem;
 		line-height: 1.5;
 		color: var(--cal-ink-2);
-		max-width: 52ch;
+		max-width: 62ch;
 		margin: 0 0 1.25rem;
 	}
 	.ctas {
@@ -95,42 +98,45 @@ meroctl local up`;
 	.btn {
 		display: inline-flex;
 		align-items: center;
-		padding: 11px 18px;
+		min-height: 44px;
+		padding: 0 20px;
+		border-radius: 999px;
 		font: 600 15px/1 var(--sl-font);
 		text-decoration: none;
-		border: 1px solid var(--cal-ink);
+		border: 1px solid var(--cal-rule);
+		background: var(--cal-card);
 		color: var(--cal-ink);
 	}
-	.btn.ink {
-		background: var(--cal-ink);
-		color: var(--cal-paper);
+	.btn.primary {
+		background: var(--cal-blue);
+		border-color: var(--cal-blue);
+		color: #fff;
 	}
-	.btn.ink:hover {
-		background: var(--cal-seal);
-		border-color: var(--cal-seal);
+	.btn.primary:hover {
+		background: var(--cal-blue-hover);
+		border-color: var(--cal-blue-hover);
 	}
 	.btn.line:hover {
-		background: var(--cal-ink);
-		color: var(--cal-paper);
+		border-color: var(--cal-ink);
 	}
 	.label {
 		display: block;
-		font: 500 0.72rem/1 var(--sl-font-mono);
-		letter-spacing: 0.12em;
+		font: 500 0.8125rem/1.2 var(--sl-font-mono);
+		letter-spacing: 0.06em;
 		text-transform: uppercase;
-		color: var(--cal-muted);
+		color: var(--cal-seal);
 		margin-bottom: 0.6rem;
 	}
 	.note {
-		font-size: 0.9rem;
+		font-size: 0.9375rem;
 		line-height: 1.5;
 		color: var(--cal-muted);
 		margin: 0.75rem 0 0;
 	}
 	.note a {
-		color: var(--cal-ink-2);
+		color: var(--cal-seal);
 	}
 	.note a:hover {
-		color: var(--cal-seal);
+		color: var(--cal-ink);
 	}
 </style>

@@ -19,7 +19,8 @@ that has to be kept consistent. Every boundary is one more thing to build, run a
 
 ## The hybrid
 
-On Calimero you write something as simple as a monolith. The cluster runs it with what microservices were for.
+On Calimero you write something as simple as a monolith. The cluster runs it with what microservices were for: these
+are [Confidential Microservices](/products/confidential-microservices/).
 
 | Kept from the monolith | Taken from microservices |
 | --- | --- |
@@ -49,7 +50,7 @@ calling. See [Cross-app calls](https://calimero-network.github.io/core/build/gui
 
 ### Apps created with your app, upgraded with it
 
-An app can also bring others with it. A reference with `mode = "create"` (a [Confidential KV](/products/confidential-kv/)
+An app can also bring others with it. A reference with `mode = "create"` (a [Confidential KV Store](/products/confidential-kv/)
 store, for example) makes one for each instance of your app. Together they form a **unit**: created together, deleted
 together, and upgraded together on one consent page, so there is no version skew between the parts to manage. See
 [Build on other apps](https://calimero-network.github.io/core/build/guides/other-apps/).

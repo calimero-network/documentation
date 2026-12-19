@@ -1,6 +1,6 @@
 ---
 title: How Calimero works
-description: A confidential cloud for collaborative apps — the pieces, the whole path from a signed package to an instance per organization, how a request is served, and who can see what.
+description: The confidential compute platform — the pieces, the whole path from a signed package to an instance per organization, how a request is served, and who can see what.
 ---
 
 import ClusterDiagram from '../../../components/ClusterDiagram.astro';
@@ -9,9 +9,11 @@ import EndToEnd from '../../../components/EndToEnd.astro';
 import TrustMatrix from '../../../components/TrustMatrix.astro';
 import UseCases from '../../../components/UseCases.astro';
 
-Calimero is a **confidential cloud** for collaborative apps. You write an app in Rust and compile it to WASM. Every
-instance of it runs inside attested Intel TDX nodes that Calimero (or you, on a dedicated cluster) operates, and
-nobody operating them, Calimero included, can read the app's data.
+Calimero is the **confidential compute platform**: confidential computing, without the hard part. You write an app
+in Rust and compile it to WASM. Every
+instance of it runs inside attested Intel TDX nodes that Calimero runs (a shared cluster, or a dedicated cluster of
+nodes of your own) or that you run on your own Intel TDX hosts, and nobody operating them, Calimero included, can read
+the app's data.
 
 You don't run a database, write sync code or manage keys. You write the app's state and methods; the cluster stores,
 replicates, encrypts and serves them.
@@ -85,8 +87,9 @@ The full table, and what stops each attack, is on the [security model](/security
   every answer carries a receipt. See [Verify a cluster](/security/verify/).
 - **Calls are ordered.** Calls to one instance apply in one order, and strong reads go through the leader. An instance
   keeps serving while a majority of its replicas run.
-- **One model, two places.** The same app runs on Calimero Cloud's shared clusters, on a dedicated cluster, or on
-  nodes you run yourself.
+- **One model, two places.** The same app runs on Calimero Cloud, on a shared cluster or on a dedicated cluster of
+  your own nodes that Calimero runs, or, as the same signed package, on your own Intel TDX hosts with the open-source
+  node.
 
 ## Who it's for
 

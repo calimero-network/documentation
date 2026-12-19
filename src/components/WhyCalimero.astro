@@ -84,13 +84,14 @@ const answers = [
 		gap: 12px;
 		padding: 16px;
 		border: 1px solid var(--cal-rule);
+		border-radius: var(--cal-radius);
 		background: var(--cal-paper-2);
 		min-width: 0;
 	}
 	.side.after {
 		border-color: var(--cal-ink);
 		background: var(--cal-card);
-		box-shadow: 4px 4px 0 var(--cal-hard);
+		border-color: var(--cal-seal);
 	}
 	header {
 		display: flex;
@@ -99,8 +100,8 @@ const answers = [
 		gap: 8px;
 	}
 	.k {
-		font: 600 0.72rem/1.4 var(--sl-font-mono);
-		letter-spacing: 0.1em;
+		font: 600 0.75rem/1.4 var(--sl-font-mono);
+		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		color: var(--cal-muted);
 	}
@@ -127,6 +128,7 @@ const answers = [
 		gap: 2px;
 		padding: 10px 12px;
 		border: 1px solid var(--cal-seal);
+		border-radius: var(--cal-radius);
 		background: var(--cal-seal-soft);
 	}
 	.bundle code {

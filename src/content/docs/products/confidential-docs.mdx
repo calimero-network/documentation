@@ -5,8 +5,9 @@ description: A document store with MongoDB's filter, update and aggregation lang
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 
-Confidential Docs is a document store: one database of collections, queried with MongoDB's filter, update and
-aggregation language. Every answer passes the policy the data's owner set, field by field. It is for applications
+**Confidential Docs: a document store with queries and full-text search, inside the sealed nodes.** It is one database of collections on
+attested Intel TDX nodes, queried with MongoDB's filter, update and aggregation language, and every answer passes the
+policy the data's owner set, field by field. It is for applications
 built on MongoDB's data model that need to keep documents out of everyone's reach but their own services and the
 people they choose. It is the package `com.calimero.confidential-docs`.
 
@@ -79,6 +80,11 @@ A policy:
   `arrayFilters`.
 - Cursors for paging, and retryable writes: send the same `retryId` with the same request within 30 minutes and you
   get the first answer again, with nothing written twice.
+- Full-text search. A collection may have one text index, made as in MongoDB's shell
+  (`{ body: "text", title: "text" }`; add `substring: true` to match fragments inside a word). Query it with
+  `{$text: {$search: "..."}}` in a filter, or with Atlas-style `$search` (`text`, `phrase`, `autocomplete`, `wildcard`,
+  `compound`) as a pipeline's first stage. Hits are scored by BM25 and read as `{$meta: "textScore"}`. Only the owner,
+  and apps or keys whose policy reads every indexed field as stored, may search.
 
 ## Use it
 
@@ -137,6 +143,6 @@ of a dedicated cluster. See [Products → Pricing](/products/#pricing).
 ## Further reading
 
 - [Confidential SQL](/products/confidential-sql/): the same policy model for SQL tables
-- [Confidential KV](/products/confidential-kv/): keys and values, with `servicesOnly` and private buckets
+- [Confidential KV Store](/products/confidential-kv/): keys and values, with `servicesOnly` and private buckets
 - [Call it from code](/guide/clients/)
 - [Security model](/security/)

@@ -1,45 +1,60 @@
 /* ==========================================================================
-   Calimero Docs — the landing page's "Sealed" design on Starlight.
-   Paper and ink with one wax-seal red; hairline rules, square corners,
-   mono uppercase labels, a hard offset shadow on hover. Tokens are the
-   landing's (calimero.network, public/assets/v2.css), mapped onto
-   Starlight's --sl-color-* scale for both themes.
-   Starlight's own :root is the dark theme and [data-theme='light'] the light.
+   Calimero Docs — brand book v1.5 on Starlight.
+   The tokens are calimero.network's (landing public/assets/brand.css): paper
+   #F6F6F2 and ink #131215 with one brand blue, graphite and azure in dark.
+   Power Grotesk for h1 and h2 only, Inter Tight for everything else,
+   JetBrains Mono for labels, step numbers and code. 8px corners on cards and
+   controls, 1px rules, no drop shadows.
+   Starlight's own :root is the dark theme and [data-theme='light'] the light;
+   light is the default (src/components/ThemeProvider.astro), dark is a choice
+   the theme select remembers.
+   The --cal-* names are kept so the diagrams follow the theme: --cal-seal is
+   now the blue for small text and lines, --cal-blue the blue fill.
    ========================================================================== */
 
+/* Power Grotesk is licensed by Calimero; only the two weights the site uses. */
+@font-face { font-family: 'Power Grotesk'; src: url('/fonts/powerGrotesk/PowerGrotesk-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Power Grotesk'; src: url('/fonts/powerGrotesk/PowerGrotesk-Heavy.woff2') format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
+/* Inter Tight and JetBrains Mono (OFL), self-hosted as on calimero.network. */
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/InterTight-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/InterTight-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('/fonts/JetBrainsMono-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('/fonts/JetBrainsMono-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 :root {
-	/* landing tokens, dark */
-	--cal-paper: #121211;
-	--cal-paper-2: #191917;
-	--cal-card: #1c1b18;
-	--cal-ink: #f1ede4;
-	--cal-ink-2: #cdc7ba;
-	--cal-muted: #a29d91;
-	--cal-rule: #34322d;
-	--cal-box-line: #5a564e;
-	--cal-seal: #ef6150;
-	--cal-seal-soft: #3a1914;
-	--cal-seal-deep: #c9402f;
-	--cal-ok: #62c792;
-	--cal-ok-soft: #14291d;
+	--cal-headline: 'Power Grotesk', 'Inter Tight', Arial, sans-serif;
+	--cal-radius: 8px;
+
+	/* v1.5 dark: graphite, azure text */
+	--cal-paper: #131215;
+	--cal-paper-2: #1c1b1f;
+	--cal-card: #242328;
+	--cal-ink: #fcfcfc;
+	--cal-ink-2: #b2b2b2;
+	--cal-muted: #8e8e8e;
+	--cal-rule: #3a393e;
+	--cal-box-line: #6a696e;
+	--cal-seal: #4d9bff; /* blue text and lines */
+	--cal-seal-soft: #17233a; /* blue tint */
+	--cal-seal-deep: #4d9bff;
+	--cal-blue: #2b6be4; /* blue fill, white text on it */
+	--cal-blue-hover: #2760cd;
+	--cal-ok: #5fd39b;
+	--cal-ok-soft: rgba(46, 158, 106, 0.14);
 	--cal-warn: #e3ac45;
 	--cal-warn-soft: #2e2310;
-	--cal-inv: #232220;
-	--cal-inv-text: #f1ede4;
-	--cal-inv-muted: #b5afa3;
-	--cal-inv-rule: #3a3833;
-	--cal-inv-accent: #ff9a8f;
-	--cal-hard: #3d3b35;
+	--cal-danger: #ff8a7a;
+	--cal-hard: transparent;
 
-	/* Starlight, dark */
 	--sl-color-accent-low: var(--cal-seal-soft);
-	--sl-color-accent: var(--cal-seal);
-	--sl-color-accent-high: #ffb4a9;
+	--sl-color-accent: var(--cal-blue);
+	--sl-color-accent-high: var(--cal-seal);
+	--sl-color-text-accent: var(--cal-seal);
 	--sl-color-white: var(--cal-ink);
-	--sl-color-gray-1: #e4dfd4;
+	--sl-color-gray-1: #e6e6e6;
 	--sl-color-gray-2: var(--cal-ink-2);
 	--sl-color-gray-3: var(--cal-muted);
-	--sl-color-gray-4: #6e6a61;
+	--sl-color-gray-4: #5c5b60;
 	--sl-color-gray-5: var(--cal-rule);
 	--sl-color-gray-6: var(--cal-card);
 	--sl-color-black: var(--cal-paper);
@@ -49,44 +64,43 @@
 	--sl-color-hairline-shade: var(--cal-rule);
 	--sl-color-bg-inline-code: var(--cal-paper-2);
 
-	--sl-font: 'Inter Tight', system-ui, sans-serif;
+	--sl-font: 'Inter Tight', system-ui, Arial, sans-serif;
 	--sl-font-mono: 'JetBrains Mono', ui-monospace, monospace;
 	--sl-text-base: 1rem;
-	--sl-line-height: 1.6;
+	--sl-line-height: 1.55;
 	--sl-content-width: 46rem;
 }
 
+/* v1.5 light, the default */
 :root[data-theme='light'] {
-	--cal-paper: #f4f1ea;
-	--cal-paper-2: #ece7dc;
-	--cal-card: #fffdf8;
-	--cal-ink: #111111;
-	--cal-ink-2: #3a3935;
-	--cal-muted: #5c5a54;
-	--cal-rule: #d6d0c3;
-	--cal-box-line: #a19c90;
-	--cal-seal: #b8261a;
-	--cal-seal-soft: #f5e1da;
-	--cal-seal-deep: #8f1d14;
-	--cal-ok: #1c6a43;
-	--cal-ok-soft: #dcefe3;
+	--cal-paper: #f6f6f2;
+	--cal-paper-2: #ecece6;
+	--cal-card: #ffffff;
+	--cal-ink: #131215;
+	--cal-ink-2: #3d3d38;
+	--cal-muted: #6a6a64;
+	--cal-rule: #d8d8d0;
+	--cal-box-line: #8e8e88;
+	--cal-seal: #2462d4;
+	--cal-seal-soft: #e1eafb;
+	--cal-seal-deep: #2462d4;
+	--cal-blue: #2b6be4;
+	--cal-blue-hover: #2462d4;
+	--cal-ok: #17633f;
+	--cal-ok-soft: rgba(46, 158, 106, 0.14);
 	--cal-warn: #8a5a00;
 	--cal-warn-soft: #f6ead0;
-	--cal-inv: #111111;
-	--cal-inv-text: #f4f1ea;
-	--cal-inv-muted: #c9c3b6;
-	--cal-inv-rule: #333333;
-	--cal-inv-accent: #ff9a8f;
-	--cal-hard: #111111;
+	--cal-danger: #b3261e;
 
 	--sl-color-accent-low: var(--cal-seal-soft);
-	--sl-color-accent: var(--cal-seal);
-	--sl-color-accent-high: var(--cal-seal-deep);
+	--sl-color-accent: var(--cal-blue);
+	--sl-color-accent-high: var(--cal-seal);
+	--sl-color-text-accent: var(--cal-seal);
 	--sl-color-white: var(--cal-ink);
-	--sl-color-gray-1: #232220;
+	--sl-color-gray-1: #26252a;
 	--sl-color-gray-2: var(--cal-ink-2);
 	--sl-color-gray-3: var(--cal-muted);
-	--sl-color-gray-4: #8f8a7f;
+	--sl-color-gray-4: #a3a39c;
 	--sl-color-gray-5: var(--cal-rule);
 	--sl-color-gray-6: var(--cal-paper-2);
 	--sl-color-gray-7: var(--cal-card);
@@ -100,7 +114,8 @@
 
 body {
 	background: var(--cal-paper);
-	color: var(--cal-ink);
+	color: var(--cal-ink-2);
+	font-size: 1.0625rem;
 	-webkit-font-smoothing: antialiased;
 }
 
@@ -125,89 +140,114 @@ header.header {
 	border-inline-end: 1px solid var(--cal-rule);
 }
 
-/* Group headers read like the landing's section numbers. */
+/* Group headers: the brand's label, mono uppercase in blue. */
 .sidebar-content .group-label .large,
 .sidebar-content summary .large {
-	font: 600 0.72rem/1.4 var(--sl-font-mono);
-	letter-spacing: 0.1em;
+	font: 500 0.8125rem/1.4 var(--sl-font-mono);
+	letter-spacing: 0.06em;
 	text-transform: uppercase;
 	color: var(--cal-seal);
 }
 
 .sidebar-content a {
-	border-radius: 0;
+	border-radius: var(--cal-radius);
 	color: var(--cal-ink-2);
 }
 
 .sidebar-content a:hover {
 	color: var(--cal-ink);
+	background: var(--cal-paper-2);
 }
 
+/* The current page: a blue-tint fill, not a side stripe. */
 .sidebar-content a[aria-current='page'],
 .sidebar-content a[aria-current='page']:hover {
-	background: transparent;
+	background: var(--cal-seal-soft);
 	color: var(--cal-ink);
 	font-weight: 600;
-	box-shadow: inset 2px 0 0 var(--cal-seal);
 }
 
 site-search button,
 starlight-theme-select select {
-	border-radius: 0;
+	border-radius: var(--cal-radius);
+}
+
+site-search button {
+	border-color: var(--cal-rule);
+	background: var(--cal-card);
 }
 
 /* ---------------------------------------------------------------- type */
 
-.sl-markdown-content h1,
-.content-panel h1 {
-	font-weight: 800;
-	letter-spacing: -0.04em;
-	line-height: 1.02;
-}
-
-.sl-markdown-content h2 {
-	font-weight: 800;
-	letter-spacing: -0.03em;
-	line-height: 1.1;
-}
-
-.sl-markdown-content h3 {
-	font-weight: 700;
-	letter-spacing: -0.02em;
-}
-
-.sl-markdown-content a {
+/* Components marked .not-content (the home hero and index, the diagrams) style themselves. */
+.content-panel h1#_top,
+.sl-markdown-content h2:not(:where(.not-content *)) {
+	font-family: var(--cal-headline);
 	color: var(--cal-ink);
-	text-decoration-color: var(--cal-seal);
-	text-decoration-thickness: 1.5px;
+}
+
+/* The ladder, sized for reading pages: h1 > h2 > h3 > body. */
+.content-panel h1#_top {
+	font-weight: 900;
+	font-size: clamp(2.25rem, 4vw, 3rem);
+	letter-spacing: -0.02em;
+	line-height: 1.05;
+}
+
+.sl-markdown-content h2:not(:where(.not-content *)) {
+	font-weight: 700;
+	font-size: clamp(1.625rem, 2.6vw, 2rem);
+	letter-spacing: -0.01em;
+	line-height: 1.15;
+}
+
+.sl-markdown-content h3:not(:where(.not-content *)) {
+	font-size: 1.25rem;
+}
+
+.sl-markdown-content h3:not(:where(.not-content *)),
+.sl-markdown-content h4:not(:where(.not-content *)) {
+	font-family: var(--sl-font);
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	color: var(--cal-ink);
+}
+
+.sl-markdown-content p,
+.sl-markdown-content li {
+	max-width: 68ch;
+}
+
+.sl-markdown-content a:not(:where(.not-content *)) {
+	color: var(--cal-seal);
+	text-decoration-color: currentColor;
+	text-decoration-thickness: 1px;
 	text-underline-offset: 3px;
 }
 
-.sl-markdown-content a:hover {
-	color: var(--cal-seal);
+.sl-markdown-content a:not(:where(.not-content *)):hover {
+	color: var(--cal-ink);
 }
 
 .sl-markdown-content strong {
 	color: var(--cal-ink);
 }
 
-/* Inline code: a ruled chip on paper. */
+/* Inline code: a ruled chip. */
 .sl-markdown-content :not(pre) > code {
 	border: 1px solid var(--cal-rule);
-	border-radius: 0;
+	border-radius: 6px;
 	padding: 0.05em 0.35em;
 	font-size: 0.86em;
+	color: var(--cal-ink);
 }
 
-/* Code blocks: the landing's code card, an ink panel. */
-.expressive-code .frame,
-.expressive-code pre {
-	border-radius: 0 !important;
-}
-
+/* Code blocks: 8px card with a 1px rule. */
 .expressive-code .frame {
-	border: 1px solid var(--cal-ink) !important;
+	border: 1px solid var(--cal-rule) !important;
+	border-radius: var(--cal-radius) !important;
 	box-shadow: none !important;
+	overflow: hidden;
 }
 
 /* Tables: hairlines, mono uppercase heads. */
@@ -217,8 +257,8 @@ starlight-theme-select select {
 }
 
 .sl-markdown-content th {
-	font: 600 0.72rem/1.4 var(--sl-font-mono);
-	letter-spacing: 0.08em;
+	font: 500 0.8125rem/1.4 var(--sl-font-mono);
+	letter-spacing: 0.06em;
 	text-transform: uppercase;
 	color: var(--cal-muted);
 	background: transparent;
@@ -232,79 +272,82 @@ starlight-theme-select select {
 	border-bottom: 1px solid var(--cal-rule);
 }
 
-/* Asides: a rule on the left, no rounded box. */
+/* Asides: an 8px card with a 1px rule all round, the title in the type's colour. */
 .starlight-aside {
-	border-radius: 0;
-	border-inline-start-width: 3px;
+	border: 1px solid var(--cal-rule);
+	border-radius: var(--cal-radius);
 	background: var(--cal-card);
+	color: var(--cal-ink-2);
 }
 
-.starlight-aside--note { border-color: var(--cal-ink); }
-.starlight-aside--tip { border-color: var(--cal-ok); }
-.starlight-aside--caution { border-color: var(--cal-warn); }
-.starlight-aside--danger { border-color: var(--cal-seal); }
+.starlight-aside--note { border-color: var(--cal-seal); background: var(--cal-seal-soft); }
+.starlight-aside--note .starlight-aside__title { color: var(--cal-seal); }
+.starlight-aside--tip { border-color: var(--cal-ok); background: var(--cal-ok-soft); }
+.starlight-aside--tip .starlight-aside__title { color: var(--cal-ok); }
+.starlight-aside--caution { border-color: var(--cal-warn); background: var(--cal-warn-soft); }
+.starlight-aside--caution .starlight-aside__title { color: var(--cal-warn); }
+.starlight-aside--danger { border-color: var(--cal-danger); }
+.starlight-aside--danger .starlight-aside__title { color: var(--cal-danger); }
 
 .starlight-aside__title {
-	font: 600 0.75rem/1.4 var(--sl-font-mono);
-	letter-spacing: 0.1em;
+	font: 500 0.8125rem/1.4 var(--sl-font-mono);
+	letter-spacing: 0.06em;
 	text-transform: uppercase;
 }
 
-/* Cards: the landing's link cards. */
+/* Cards. */
 .card,
 .sl-link-card {
-	border-radius: 0 !important;
+	border-radius: var(--cal-radius) !important;
 	border: 1px solid var(--cal-rule) !important;
 	background: var(--cal-card) !important;
 	box-shadow: none !important;
-	transition: box-shadow 0.12s ease, border-color 0.12s ease;
+	transition: border-color 0.12s ease;
 }
 
 .sl-link-card:hover {
-	border-color: var(--cal-ink) !important;
-	box-shadow: 6px 6px 0 var(--cal-hard) !important;
+	border-color: var(--cal-seal) !important;
 }
 
 .sl-link-card .title {
 	font-weight: 700;
-	letter-spacing: -0.01em;
+	color: var(--cal-ink);
 }
 
-/* Buttons: ink primary, ruled secondary, red on hover. */
+/* Buttons: one blue primary, outline secondary. */
 .sl-link-button {
-	border-radius: 0 !important;
+	border-radius: 999px !important;
 	font-weight: 600;
+	min-height: 44px;
 }
 
 .sl-link-button[data-variant='primary'] {
-	background: var(--cal-ink);
-	border-color: var(--cal-ink);
-	color: var(--cal-paper);
+	background: var(--cal-blue);
+	border-color: var(--cal-blue);
+	color: #fff;
 }
 
 .sl-link-button[data-variant='primary']:hover {
-	background: var(--cal-seal);
-	border-color: var(--cal-seal);
-	color: var(--cal-paper);
+	background: var(--cal-blue-hover);
+	border-color: var(--cal-blue-hover);
+	color: #fff;
 }
 
 .sl-link-button[data-variant='secondary'] {
-	border: 1px solid var(--cal-ink);
+	border: 1px solid var(--cal-rule);
 	color: var(--cal-ink);
 }
 
 .sl-link-button[data-variant='secondary']:hover {
-	background: var(--cal-ink);
-	color: var(--cal-paper);
+	border-color: var(--cal-ink);
 }
 
-/* Steps: numbers in seal red, mono. */
+/* Steps: mono numbers in blue on the tint. */
 .sl-steps > li::before {
-	border-radius: 0 !important;
 	font-family: var(--sl-font-mono);
-	background: var(--cal-card) !important;
-	border: 1px solid var(--cal-ink) !important;
-	color: var(--cal-ink) !important;
+	background: var(--cal-seal-soft) !important;
+	border: 1px solid var(--cal-seal-soft) !important;
+	color: var(--cal-seal) !important;
 }
 
 .sl-steps > li::after {
@@ -313,7 +356,7 @@ starlight-theme-select select {
 
 /* Badges. */
 .sl-badge {
-	border-radius: 0;
+	border-radius: 999px;
 	font-family: var(--sl-font-mono);
 	text-transform: uppercase;
 	letter-spacing: 0.06em;
@@ -321,37 +364,34 @@ starlight-theme-select select {
 
 /* Pagination links. */
 .pagination-links a {
-	border-radius: 0;
+	border-radius: var(--cal-radius);
 	border-color: var(--cal-rule);
 	box-shadow: none;
 }
 
 .pagination-links a:hover {
-	border-color: var(--cal-ink);
-	box-shadow: 6px 6px 0 var(--cal-hard);
+	border-color: var(--cal-seal);
 }
 
-/* The landing's eyebrow, for pages that want one. */
+/* The brand's label, for pages that want one. */
 .cal-eyebrow {
 	display: inline-flex;
 	align-items: center;
-	gap: 10px;
-	font: 600 0.78rem/1 var(--sl-font-mono);
-	letter-spacing: 0.1em;
+	font: 500 0.8125rem/1.2 var(--sl-font-mono);
+	letter-spacing: 0.06em;
 	text-transform: uppercase;
 	color: var(--cal-seal);
-}
-
-.cal-eyebrow::before {
-	content: '';
-	width: 22px;
-	height: 2px;
-	background: var(--cal-seal);
 }
 
 @media (prefers-reduced-motion: reduce) {
 	* {
 		transition: none !important;
 		animation: none !important;
+		scroll-behavior: auto !important;
 	}
+}
+
+/* Tap targets of at least 44px on phones (WCAG 2.2 AA). */
+:root {
+	--sl-menu-button-size: 2.75rem;
 }

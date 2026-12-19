@@ -1,11 +1,76 @@
 ---
 title: Why Calimero
-description: What you get by building on Calimero instead of running your own stack — for the people whose data it holds, for developers, and for whoever pays the bill.
+description: Why companies choose confidential compute, the hard parts of a confidential VM that Calimero handles, how it fits the stack you already run, and what you get by building on it.
 ---
 
-Calimero is a confidential cloud for collaborative apps. You ship one signed package; attested Intel TDX nodes run it as
-sandboxed WebAssembly, and nobody who operates them can read its data. These pages explain what that buys you, one
-benefit at a time. Each links to the page that explains how it works.
+**Confidential computing, without the hard part.** Calimero is the confidential compute platform for companies and
+developers that handle sensitive data. The cloud took away running the servers; confidential compute takes away
+trusting whoever runs them. You ship one signed package; attested Intel TDX nodes run it as sandboxed WebAssembly, and
+nobody who operates them, Calimero included, can read its data. Anyone can check that through attestation.
+
+## Why companies choose confidential compute.
+
+Deals, partnerships and sign-offs often wait on one question: who can read the data? With confidential compute, nobody
+else can, and anyone can verify it.
+
+| Reason | What it means |
+| --- | --- |
+| **Prove you can't see it** | A security review ends with "we can't see your data, and you can verify it", where "trust us" can't. |
+| **Share without trusting** | Parties that don't trust each other, such as banks pooling fraud signals or hospitals combining research data, compute together without seeing each other's inputs. |
+| **Regulation and sovereignty** | Under GDPR, financial regulation such as DORA and health data rules, attestation shows that even the operator cannot read the data. |
+| **AI and sensitive processing** | Send sensitive data to AI and analysis and keep models and code protected, with [Confidential Inference](/products/private-inference/) from the inference provider you choose. |
+
+## A confidential VM is a protected machine, not a product.
+
+A cloud's confidential VM is a bare runtime: everything a production app needs on top of it is left to your team.
+Calimero handles it, so you build the product, not the platform:
+
+| Hard part | What Calimero does |
+| --- | --- |
+| Attestation | One check shared by every Calimero client, run before anything is sent. See [Attestation](/security/attestation/). |
+| Secure connection | A sealed channel bound to the key the quote attests. |
+| Keys and storage | Data on disk is sealed; the storage key is released only after the node proves its image. |
+| Permissions | Organizations, teams, sessions and API keys built in. See [Organizations & access](/concepts/organizations/). |
+| Sandboxing | Each app runs in a WebAssembly sandbox and reaches only its own data and the hosts its owner approved. |
+| Auditability and consent | Users approve with their passkey; owners see an audit of every outbound request. |
+| Replication and failover | Each app instance is replicated on its own log across attested nodes, three by default. |
+| Backups | Sealed snapshots, with a second set sealed to the app owner's key. |
+| Upgrades | Clusters roll onto new releases node by node; apps upgrade with restore points and undo. See [Ship code, not images](/why/upgrades/). |
+| Data migrations | Stored formats are versioned, and each release keeps a reader for older data. |
+| Developer experience | A normal Rust app built with one command. See [A framework, not a stack](/why/developers/). |
+| End-user experience | Clients check attestation automatically; users sign in with passkeys. |
+| Proving results | Signed receipts tie an answer to the attested cluster that produced it. |
+
+## Keep your stack. Add confidential compute.
+
+Calimero doesn't replace your cloud, your database or your services. Move the part that touches sensitive data onto
+attested nodes, and connect it to everything else you run:
+
+- **Calls your services.** HTTPS to the hosts you approve, with secrets the node fills in. See
+  [Outbound HTTPS](/concepts/app-model/#outbound-https).
+- **Called from your apps.** Typed clients for TypeScript, Python, Swift and Kotlin, and scoped API keys for backends
+  and agents. See [Call it from code](/guide/clients/).
+- **Runs where you need it.** Calimero Cloud, a dedicated cluster, or your own Intel TDX hosts.
+
+Coming next: inbound calls, such as webhooks, under the same rules.
+
+## Your users approve the code. You see every call out.
+
+Every app runs in a sandbox and reaches only the outside services its owner approved. Users approve with their
+passkey which code reads their data and where it may send it, on a consent page served by the node, not by the app.
+Owners see every outbound request. See [Your data, your decision](/why/your-data/).
+
+## Two ways to get it
+
+- **Calimero Cloud. Only the product logic to write.** Self-serve for developers: start with the
+  [Quickstart](/getting-started/) and deploy on [Calimero Cloud](https://cloud.calimero.network/).
+- **Build it with our engineers.** For companies and enterprises: we build your product or internal system on
+  Calimero with you. [Book a demo](https://calimero.network/contact/).
+
+## The benefits, one page each
+
+These pages explain what building on Calimero buys you, one benefit at a time. Each links to the page that explains
+how it works.
 
 | | Benefit | In one line |
 | --- | --- | --- |
@@ -18,5 +83,5 @@ benefit at a time. Each links to the page that explains how it works.
 | **Cost and operations** | [Serverless, pay per use](/why/serverless/) | No server per service. On a shared cluster you pay per call and per byte stored, with a free allowance each month. |
 | | [Scaling and rebalancing](/why/scaling/) | Replicas spread across zones and move live onto approved nodes; adding capacity is one call. |
 
-For the products Calimero publishes on top of this (a key-value store, SQL, documents, pipelines and private
-inference), see [Products](/products/).
+For the Confidential products built on this (Microservices, Functions, Pipelines, Inference, SQL, KV Store, Docs
+and Blob Store), see [Products](/products/).
