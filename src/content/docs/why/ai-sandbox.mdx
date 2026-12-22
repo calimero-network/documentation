@@ -21,7 +21,7 @@ only what the node grants it, so most of those mistakes can't happen, and the re
 
 | An agent's mistake | What happens |
 | --- | --- |
-| Opens a socket | `wasi:sockets` isn't offered: the package is refused at install (`400 BAD_BUNDLE`) |
+| Opens a socket | The package installs, but every socket call is refused before the host opens one: creating a TCP or UDP socket fails `access-denied` and a name lookup fails |
 | Reads a file or an environment variable | The environment is empty and filesystem calls fail; nothing reaches the node's OS |
 | Calls an API nobody approved | Outbound HTTPS goes only to declared prefixes the owner approved; anything else is `NotApproved` |
 | Puts an API key in code or logs | Secrets are written as `{{secret:NAME}}`; the node fills them in and redacts them from the response |
