@@ -66,6 +66,14 @@ export default defineConfig({
 					description: DESCRIPTION,
 					details:
 						'These docs cover the current platform: `calimero:app` components built for wasm32-wasip2 against the 1.0 release line and published with `meroctl app publish`. Older Calimero code on the internet (SDK 0.x, merobox, `cargo mero`) does not work with it. Coding agents should also install the Calimero skills: `npx @calimero-network/agent-skills app` (see https://docs.calimero.network/build-with-an-agent/).',
+					// The full reference is its own site, built from calimero-network/core.
+					optionalLinks: [
+						{
+							label: 'Protocol & core reference',
+							url: 'https://calimero-network.github.io/core/',
+							description: 'the full reference: the protocol, the Rust SDK, running nodes, meroctl and the client SDKs',
+						},
+					],
 					// The sidebar's order: start here, then the guide in its steps.
 					promote: [
 						'index*',
@@ -204,7 +212,10 @@ export default defineConfig({
 				},
 				{
 					label: 'Reference',
-					items: [{ label: 'Glossary & further reading', slug: 'reference' }],
+					items: [
+						{ label: 'Glossary & further reading', slug: 'reference' },
+						{ label: 'Protocol & core reference ↗', link: 'https://calimero-network.github.io/core/', attrs: { rel: 'noopener' } },
+					],
 				},
 			],
 		}),
