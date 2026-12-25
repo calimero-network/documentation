@@ -31,11 +31,14 @@ simply replaces an earlier one. See [the example, line by line](/guide/example/)
 
 ## The loop
 
+Install the tools listed in [Getting started](/getting-started/), then create a project from the
+default KV Store template. The template lives in `apps/kv-store` inside the new project.
+
 ```bash
-brew install calimero-network/tap/meroctl
-meroctl app new my-app            # a working app, with AGENTS.md for your coding agent
-meroctl local dev my-app          # local cluster, rebuilds on save, frontend dev server
-meroctl local test my-app         # the app's tests and scenarios on the real engine
+meroctl app new my-app && cd my-app
+pnpm install
+meroctl local test apps/kv-store
+meroctl local dev apps/kv-store
 ```
 
 - **Tests on the real engine.** `TestApp` runs your methods on the same WASM engine the node uses, with callers,
